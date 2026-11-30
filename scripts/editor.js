@@ -229,6 +229,16 @@ export class RichEditorController {
       this.imageFileInput.value = '';
     });
 
+    // Re-measure chapter title height once custom webfonts settle or whenever its width changes
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => this.autoResizeTitle());
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => this.autoResizeTitle());
+      ro.observe(this.titleInput);
+    }
+    window.addEventListener('resize', () => this.autoResizeTitle());
+
     // Find & Replace events
     this.initFindReplace();
   }
@@ -254,7 +264,8 @@ export class RichEditorController {
   }
 
   autoResizeTitle() {
-    this.titleInput.style.height = 'auto';
+    if (!this.titleInput || this.titleInput.offsetWidth < 80) return;
+    this.titleInput.style.height = '0px';
     this.titleInput.style.height = `${this.titleInput.scrollHeight}px`;
   }
 

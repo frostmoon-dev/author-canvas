@@ -59,8 +59,8 @@ export function showToast(message) {
 function applyTheme(themeId) {
   store.state.theme = themeId;
   document.documentElement.setAttribute('data-theme', themeId);
-  document.querySelectorAll('.theme-dot').forEach((dot) => {
-    dot.classList.toggle('active', dot.dataset.setTheme === themeId);
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.setTheme === themeId);
   });
   if (sanctuaryCtrl) sanctuaryCtrl.updateTelemetry();
   store.emit('theme-update');
@@ -145,6 +145,10 @@ function renderBinder() {
       switchView('editor');
       editorCtrl.renderChapter();
       renderBinder();
+      if (isCompactViewport()) {
+        store.state.binderOpen = false;
+        applyLayoutDrawers();
+      }
       store.emit('chapter-select');
     });
 
@@ -183,6 +187,10 @@ function renderBinder() {
   });
 }
 
+function isCompactViewport() {
+  return window.innerWidth <= 1060;
+}
+
 /* --- VIEW SWITCHING (THE PAGE VS STORY CANVAS) --- */
 function switchView(view) {
   store.state.activeView = view;
@@ -203,10 +211,16 @@ function applyLayoutDrawers() {
   const binder = document.getElementById('binder-drawer');
   const sanctuary = document.getElementById('sanctuary-drawer');
   const shell = document.getElementById('app-shell');
+  const scrim = document.getElementById('drawer-scrim');
 
   binder.classList.toggle('collapsed', !store.state.binderOpen);
   sanctuary.classList.toggle('collapsed', !store.state.sanctuaryOpen);
   shell.classList.toggle('zen-mode', !!store.state.zenMode);
+
+  if (scrim) {
+    const showScrim = isCompactViewport() && !store.state.zenMode && (store.state.binderOpen || store.state.sanctuaryOpen);
+    scrim.classList.toggle('visible', showScrim);
+  }
 
   document.getElementById('btn-toggle-binder').classList.toggle('active', store.state.binderOpen);
   document.getElementById('btn-toggle-sanctuary').classList.toggle('active', store.state.sanctuaryOpen);
@@ -418,10 +432,34 @@ function boot() {
     }
   });
 
-  // Initial binder, stationery & drawers
+  // Initial binder, stationery & drawers (auto-collapse drawers on mobile/tablet so the page is unobstructed)
+  if (isCompactViewport()) {
+    store.state.binderOpen = false;
+    store.state.sanctuaryOpen = false;
+  }
   renderBinder();
   applyLayoutDrawers();
   switchView(store.state.activeView || 'editor');
+
+  // Close drawers when tapping scrim or mobile drawer ✕ buttons
+  const closeDrawers = () => {
+    store.state.binderOpen = false;
+    store.state.sanctuaryOpen = false;
+    applyLayoutDrawers();
+  };
+  const scrim = document.getElementById('drawer-scrim');
+  if (scrim) scrim.addEventListener('click', closeDrawers);
+  document.querySelectorAll('[data-close-drawers]').forEach((btn) => {
+    btn.addEventListener('click', closeDrawers);
+  });
+
+  // Keep scrim & drawers tidy when rotating phone or resizing browser
+  window.addEventListener('resize', () => {
+    if (isCompactViewport() && store.state.binderOpen && store.state.sanctuaryOpen) {
+      store.state.sanctuaryOpen = false;
+    }
+    applyLayoutDrawers();
+  });
 
   // Paper Stock Finish (Cotton Rag / Laid Ruled / Margin Ledger / Smooth)
   const applyPaperFinish = (finish) => {
@@ -479,16 +517,16 @@ function boot() {
   }
 
   // --- HEADER & MODE WIRING ---
-  document.querySelectorAll('.theme-dot').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      applyTheme(dot.dataset.setTheme);
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.setTheme);
       const names = {
         'raw-cream': 'Raw Cream (10.37:1 AAA)',
         'warm-oat': 'Warm Oat (7.05:1 AAA)',
         'slate-mist': 'Slate Mist (6.10:1 AA+)',
         'deep-umber': 'Deep Umber (10.16:1 AAA)'
       };
-      showToast(`Paper shifted to ${names[dot.dataset.setTheme]}`);
+      showToast(`Paper shifted to ${names[btn.dataset.setTheme]}`);
     });
   });
 
@@ -498,12 +536,18 @@ function boot() {
 
   document.getElementById('btn-toggle-binder').addEventListener('click', () => {
     store.state.binderOpen = !store.state.binderOpen;
+    if (isCompactViewport() && store.state.binderOpen) {
+      store.state.sanctuaryOpen = false;
+    }
     applyLayoutDrawers();
     store.emit('ui-update');
   });
 
   document.getElementById('btn-toggle-sanctuary').addEventListener('click', () => {
     store.state.sanctuaryOpen = !store.state.sanctuaryOpen;
+    if (isCompactViewport() && store.state.sanctuaryOpen) {
+      store.state.binderOpen = false;
+    }
     applyLayoutDrawers();
     store.emit('ui-update');
   });

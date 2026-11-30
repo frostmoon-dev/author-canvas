@@ -53,16 +53,16 @@ export class StoryCanvasController {
       store.emit('canvas-update');
     });
 
-    // Panning on blank canvas background
-    this.viewport.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.story-card')) return;
+    // Panning on blank canvas background (Mouse + Touch + Stylus via Pointer Events)
+    this.viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.story-card') || e.target.closest('.canvas-zoom-pill')) return;
       this.isPanning = true;
       this.viewport.classList.add('panning');
       const c = store.getActiveManuscript().canvas;
       this.panStart = { x: e.clientX - c.panX, y: e.clientY - c.panY };
     });
 
-    window.addEventListener('mousemove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!this.isPanning) return;
       const c = store.getActiveManuscript().canvas;
       c.panX = e.clientX - this.panStart.x;
@@ -70,13 +70,15 @@ export class StoryCanvasController {
       this.applyTransform();
     });
 
-    window.addEventListener('mouseup', () => {
+    const endPan = () => {
       if (this.isPanning) {
         this.isPanning = false;
         this.viewport.classList.remove('panning');
         store.emit('canvas-update');
       }
-    });
+    };
+    window.addEventListener('pointerup', endPan);
+    window.addEventListener('pointercancel', endPan);
 
     // Wheel zoom with Ctrl/Meta or smooth pan
     this.viewport.addEventListener(
@@ -198,9 +200,9 @@ export class StoryCanvasController {
         this.onSendToManuscript(card);
       });
 
-      // Drag card by header
+      // Drag card by header (Mouse + Touch + Stylus)
       const head = el.querySelector('.story-card-head');
-      head.addEventListener('mousedown', (e) => {
+      head.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
         e.stopPropagation();
         el.classList.add('dragging');
@@ -220,13 +222,15 @@ export class StoryCanvasController {
 
         const onUp = () => {
           el.classList.remove('dragging');
-          window.removeEventListener('mousemove', onMove);
-          window.removeEventListener('mouseup', onUp);
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
           store.emit('canvas-update');
         };
 
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onUp);
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
       });
 
       this.cardsLayer.appendChild(el);

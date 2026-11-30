@@ -8,11 +8,13 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
   background-color: var(--bg-desk);
   background-image: var(--paper-grain);
   transition: background-color var(--dur-slow) var(--ease-press), color var(--dur-slow) var(--ease-press);
   position: relative;
+  overflow: hidden;
 }
 
 /* --- TOP EDITORIAL MASTHEAD --- */
@@ -1264,22 +1266,149 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- RESPONSIVE --- */
+/* --- MOBILE DRAWER SCRIM & CLOSE HEADER --- */
+.drawer-scrim {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  background: rgba(30, 23, 22, 0.44);
+}
+
+.drawer-scrim.visible {
+  display: block;
+}
+
+.mobile-drawer-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-chrome);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--ink-primary);
+}
+
+/* --- RESPONSIVE BREAKPOINTS (TABLET & MOBILE) --- */
 @media (max-width: 1060px) {
   .binder-drawer:not(.collapsed),
   .sanctuary-drawer:not(.collapsed) {
     position: absolute;
     top: 0;
     bottom: 0;
+    z-index: 35;
     box-shadow: var(--shadow-modal);
+    max-width: min(86vw, 330px);
+    width: min(86vw, 330px);
   }
   .binder-drawer:not(.collapsed) { left: 0; }
   .sanctuary-drawer:not(.collapsed) { right: 0; }
+
+  .mobile-drawer-bar {
+    display: flex;
+  }
+
+  .format-ribbon {
+    justify-content: flex-start;
+    padding: 6px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
-@media (max-width: 680px) {
-  .top-header { padding: 0 8px; }
-  .brand-name { display: none; }
-  .mode-btn span { display: none; }
-  .status-footer .hide-mobile { display: none; }
+@media (max-width: 760px) {
+  :root {
+    --header-height: 48px;
+    --ribbon-height: 44px;
+    --footer-height: 34px;
+  }
+
+  .top-header {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .header-group {
+    gap: 4px;
+  }
+
+  .header-center {
+    flex: 0 0 auto;
+  }
+
+  .brand-mark {
+    padding: 2px 4px 2px 0;
+    gap: 7px;
+  }
+
+  .brand-stamp {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  /* Move theme swatches & zen button into Paper tab / uncluttered header on phones */
+  .theme-dots,
+  #btn-zen-mode,
+  #btn-header-fonts {
+    display: none;
+  }
+
+  .mode-btn {
+    padding: 6px 9px;
+  }
+
+  .mode-btn span {
+    display: none;
+  }
+
+  .primary-press-btn {
+    padding: 0 9px;
+    height: 32px;
+  }
+
+  .primary-press-btn span {
+    display: none;
+  }
+
+  .icon-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 6px;
+  }
+
+  .ribbon-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 8px;
+  }
+
+  .ribbon-select,
+  .font-pill-btn {
+    height: 32px;
+    font-size: 12.5px;
+  }
+
+  .status-footer {
+    padding: 0 12px;
+    font-size: 11px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .status-footer .hide-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-name {
+    font-size: 15.5px;
+  }
+  .mode-btn {
+    padding: 5px 7px;
+  }
 }

@@ -6,10 +6,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 16px;
+  padding: 9px 14px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-subtle);
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -20,6 +20,25 @@
   flex-wrap: wrap;
 }
 
+@media (max-width: 760px) {
+  .canvas-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .canvas-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .canvas-toolbar-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .canvas-toolbar-hint {
+    display: none;
+  }
+}
+
 .canvas-viewport {
   flex: 1;
   position: relative;
@@ -28,6 +47,7 @@
   background-image: var(--paper-grain);
   cursor: grab;
   user-select: none;
+  touch-action: none;
 }
 
 .canvas-viewport.panning {

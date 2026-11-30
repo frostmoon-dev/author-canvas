@@ -226,8 +226,14 @@
          WORKSPACE BODY
          ==================================================================== -->
     <div class="workspace-body">
+      <div id="drawer-scrim" class="drawer-scrim" aria-hidden="true"></div>
+
       <!-- LEFT: ARCHIVAL MANUSCRIPT BINDER -->
       <aside id="binder-drawer" class="binder-drawer" aria-label="Manuscript Binder">
+        <div class="mobile-drawer-bar">
+          <span>Manuscript Binder</span>
+          <button type="button" class="icon-btn" data-close-drawers aria-label="Close Binder">✕</button>
+        </div>
         <div class="ex-libris-plate">
           <div class="ex-libris-art" aria-hidden="true">
             <img src="assets/bookplate.jpg" alt="Botanical etching bookplate">
@@ -360,7 +366,7 @@
               <button type="button" class="soft-btn" data-add-card="sensory">＋ Sensory Motif</button>
               <button type="button" class="soft-btn" data-add-card="thread">＋ Plot Thread</button>
             </div>
-            <div class="canvas-toolbar-group" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">
+            <div class="canvas-toolbar-group canvas-toolbar-hint" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">
               <span>Drag headers to arrange · Click ☍ on two cards to tie a thread</span>
             </div>
           </div>
@@ -382,6 +388,10 @@
 
       <!-- RIGHT: CONTINUOUS FIELD NOTEBOOK (CREATIVE BLOCK ATELIER) -->
       <aside id="sanctuary-drawer" class="sanctuary-drawer" aria-label="Field Notebook and Writer's Block Tools">
+        <div class="mobile-drawer-bar">
+          <span>Field Notebook</span>
+          <button type="button" class="icon-btn" data-close-drawers aria-label="Close Field Notebook">✕</button>
+        </div>
         <div class="sanctuary-tabs" role="tablist">
           <button type="button" class="sanctuary-tab active" data-sanctuary-tab="muse" role="tab">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -545,7 +555,13 @@
                 <h2 class="atelier-card-title">Paper Stock &amp; Plate</h2>
                 <span class="section-numeral">Stationery</span>
               </div>
-              <p class="atelier-card-sub">Choose how the writing sheet feels beneath your cursor.</p>
+              <p class="atelier-card-sub">Switch paper color theme and surface grain.</p>
+              <div class="chip-row" style="margin-bottom:10px;">
+                <button type="button" class="filter-chip active" data-set-theme="raw-cream">Raw Cream</button>
+                <button type="button" class="filter-chip" data-set-theme="warm-oat">Warm Oat</button>
+                <button type="button" class="filter-chip" data-set-theme="slate-mist">Slate Mist</button>
+                <button type="button" class="filter-chip" data-set-theme="deep-umber">Deep Umber</button>
+              </div>
               <div class="chip-row" style="margin-bottom:12px;">
                 <button type="button" class="filter-chip active" data-paper-finish="cotton">Cotton Rag</button>
                 <button type="button" class="filter-chip" data-paper-finish="ruled">Laid Ruled</button>

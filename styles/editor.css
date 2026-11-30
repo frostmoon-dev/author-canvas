@@ -222,13 +222,76 @@
 
 @media (max-width: 780px) {
   .editor-scroll-viewport {
-    padding: 16px 10px 100px;
+    padding: 12px 10px 88px;
+    -webkit-overflow-scrolling: touch;
   }
   .writing-sheet {
-    padding: 28px 22px 72px;
+    padding: 24px 18px 64px;
+    min-height: calc(100dvh - 155px);
+    box-shadow: 0 1px 0 rgba(58, 44, 41, 0.16), 0 4px 0 var(--bg-chrome);
+  }
+  .silk-bookmark-btn {
+    right: 14px;
+    width: 18px;
+    height: 32px;
+  }
+  .sheet-crop {
+    width: 8px;
+    height: 8px;
+  }
+  .sheet-crop.tl { top: 8px; left: 8px; }
+  .sheet-crop.tr { top: 8px; right: 8px; }
+  .sheet-crop.bl { bottom: 8px; left: 8px; }
+  .sheet-crop.br { bottom: 8px; right: 8px; }
+  .folio-running-head {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    padding-right: 26px;
+    font-size: 10px;
+  }
+  .sheet-frontispiece {
+    margin-bottom: 18px;
   }
   .sheet-frontispiece img {
-    height: 112px;
+    height: 104px;
+  }
+  .sheet-title-input {
+    font-size: 26px;
+  }
+  .sheet-subtitle-input {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+  }
+  .editor-surface {
+    font-size: min(var(--editor-font-size), 17.5px);
+    line-height: 1.72;
+  }
+  .editor-surface .drop-cap::first-letter {
+    font-size: 3.1em;
+    padding: 4px 8px 0 0;
+  }
+  .editor-surface .block-epigraph {
+    max-width: 92%;
+  }
+  .slash-hint {
+    font-size: 10.5px;
+    margin-top: 28px;
+  }
+  .find-bar {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: 10px;
+  }
+  .bubble-toolbar {
+    max-width: calc(100vw - 16px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .slash-menu {
+    width: min(280px, calc(100vw - 24px));
+    max-height: 50dvh;
   }
 }
 
