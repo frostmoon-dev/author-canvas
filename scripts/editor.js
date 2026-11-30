@@ -88,6 +88,7 @@ export class RichEditorController {
 
     // Core surface input
     this.surface.addEventListener('input', () => {
+      this.lastActionWasCommand = false;
       this.syncChapterContent();
       this.checkMarkdownShortcuts();
       this.checkSlashTrigger();
@@ -115,6 +116,14 @@ export class RichEditorController {
       // Ink Flow (No-Backspace Freewrite Ritual)
       if (this.inkFlowActive && (e.key === 'Backspace' || e.key === 'Delete')) {
         e.preventDefault();
+        return;
+      }
+
+      // Keyboard Undo / Redo after formatting commands (e.g., Slate highlight toggle)
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && this.lastActionWasCommand) {
+        e.preventDefault();
+        if (e.shiftKey) this.performRedo();
+        else this.performUndo();
         return;
       }
 
@@ -286,6 +295,16 @@ export class RichEditorController {
 
   /* --- FORMATTING COMMANDS --- */
   execCommand(cmd, value = null) {
+    if (cmd === 'undo') {
+      this.performUndo();
+      return;
+    }
+    if (cmd === 'redo') {
+      this.performRedo();
+      return;
+    }
+
+    this.pushUndoState();
     this.restoreSelection();
     switch (cmd) {
       case 'bold':
@@ -302,10 +321,11 @@ export class RichEditorController {
       case 'insertOrderedList':
       case 'indent':
       case 'outdent':
-      case 'undo':
-      case 'redo':
-      case 'removeFormat':
         document.execCommand(cmd, false, value);
+        break;
+      case 'removeFormat':
+        document.execCommand('removeFormat', false, null);
+        this.clearHighlightFromSelection();
         break;
       case 'foreColor':
         document.execCommand('foreColor', false, value);
@@ -371,16 +391,185 @@ export class RichEditorController {
       default:
         break;
     }
+    this.lastActionWasCommand = true;
     this.syncChapterContent();
     this.updateRibbonActiveStates();
   }
 
+  pushUndoState() {
+    if (!this.undoStack) this.undoStack = [];
+    if (!this.redoStack) this.redoStack = [];
+    const current = this.surface.innerHTML;
+    if (this.undoStack[this.undoStack.length - 1] !== current) {
+      this.undoStack.push(current);
+      if (this.undoStack.length > 80) this.undoStack.shift();
+    }
+    this.redoStack = [];
+  }
+
+  performUndo() {
+    this.surface.focus();
+    const before = this.surface.innerHTML;
+    if (this.undoStack && this.undoStack.length) {
+      if (!this.redoStack) this.redoStack = [];
+      this.redoStack.push(before);
+      this.surface.innerHTML = this.undoStack.pop();
+    } else {
+      document.execCommand('undo', false, null);
+    }
+    this.syncChapterContent();
+    this.updateRibbonActiveStates();
+  }
+
+  performRedo() {
+    this.surface.focus();
+    const before = this.surface.innerHTML;
+    if (this.redoStack && this.redoStack.length) {
+      if (!this.undoStack) this.undoStack = [];
+      this.undoStack.push(before);
+      this.surface.innerHTML = this.redoStack.pop();
+    } else {
+      document.execCommand('redo', false, null);
+    }
+    this.syncChapterContent();
+    this.updateRibbonActiveStates();
+  }
+
+  isVisibleBg(bg) {
+    if (!bg) return false;
+    const norm = bg.replace(/\s+/g, '').toLowerCase();
+    return norm !== 'transparent' && norm !== 'rgba(0,0,0,0)' && norm !== 'initial' && norm !== 'inherit' && norm !== 'none';
+  }
+
+  getActiveHighlightColor() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    const range = sel.getRangeAt(0);
+
+    const checkAncestors = (startNode) => {
+      let node = startNode && startNode.nodeType === Node.TEXT_NODE ? startNode.parentElement : startNode;
+      while (node && node !== this.surface) {
+        if (node.tagName === 'MARK') return node.style?.backgroundColor || 'mark';
+        if (this.isVisibleBg(node.style?.backgroundColor)) {
+          return node.style.backgroundColor;
+        }
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const ancHit = checkAncestors(range.startContainer) || checkAncestors(range.endContainer);
+    if (ancHit) return ancHit;
+
+    if (!range.collapsed) {
+      const candidates = this.surface.querySelectorAll('mark, [style*="background"]');
+      for (const el of candidates) {
+        if (range.intersectsNode(el)) {
+          if (el.tagName === 'MARK' || this.isVisibleBg(el.style?.backgroundColor)) {
+            return el.style?.backgroundColor || 'mark';
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  clearHighlightFromSelection() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+
+    // Collect every highlighted ancestor (walk ALL the way to surface, no early break)
+    const toClean = new Set();
+    const collectAncestors = (startNode) => {
+      let node = startNode && startNode.nodeType === Node.TEXT_NODE ? startNode.parentElement : startNode;
+      while (node && node !== this.surface) {
+        if (node.tagName === 'MARK' || node.style?.backgroundColor) {
+          toClean.add(node);
+        }
+        node = node.parentElement;
+      }
+    };
+    collectAncestors(range.startContainer);
+    collectAncestors(range.endContainer);
+    collectAncestors(range.commonAncestorContainer);
+
+    // Also collect every highlighted element intersecting the selection range
+    this.surface.querySelectorAll('mark, [style*="background"]').forEach((el) => {
+      try {
+        if (range.intersectsNode(el)) toClean.add(el);
+      } catch {
+        // ignore detached nodes
+      }
+    });
+
+    // Preserve text markers to restore selection cleanly after unwrapping
+    const startNode = range.startContainer;
+    const startOffset = range.startOffset;
+    const endNode = range.endContainer;
+    const endOffset = range.endOffset;
+
+    toClean.forEach((el) => {
+      if (!el.isConnected) return;
+      if (el.tagName === 'MARK') {
+        this.unwrapElement(el);
+      } else {
+        el.style.removeProperty('background-color');
+        if (!el.getAttribute('style')?.trim()) {
+          el.removeAttribute('style');
+        }
+        if (el.tagName === 'SPAN' && !el.attributes.length) {
+          this.unwrapElement(el);
+        }
+      }
+    });
+
+    // Restore selection onto the exact text nodes
+    try {
+      if (startNode.isConnected && endNode.isConnected) {
+        const nextRange = document.createRange();
+        nextRange.setStart(startNode, Math.min(startOffset, startNode.length ?? startNode.childNodes.length));
+        nextRange.setEnd(endNode, Math.min(endOffset, endNode.length ?? endNode.childNodes.length));
+        sel.removeAllRanges();
+        sel.addRange(nextRange);
+        this.savedRange = nextRange.cloneRange();
+      }
+    } catch {
+      // ignore if browser collapsed node
+    }
+  }
+
+  unwrapElement(el) {
+    const parent = el.parentNode;
+    if (!parent) return;
+    while (el.firstChild) {
+      parent.insertBefore(el.firstChild, el);
+    }
+    parent.removeChild(el);
+  }
+
   applyHighlight(colorCss) {
-    if (!colorCss || colorCss === 'transparent') {
-      document.execCommand('hiliteColor', false, 'transparent');
+    const activeBg = this.getActiveHighlightColor();
+    // Clicking clear ('transparent') OR clicking Slate on already-highlighted text toggles it OFF
+    if (!colorCss || colorCss === 'transparent' || activeBg) {
+      this.clearHighlightFromSelection();
+      // If user explicitly picked a DIFFERENT non-transparent color from the popover, apply the new wash
+      if (
+        colorCss &&
+        colorCss !== 'transparent' &&
+        activeBg &&
+        activeBg.replace(/\s+/g, '') !== colorCss.replace(/\s+/g, '') &&
+        colorCss !== 'rgba(133, 141, 160, 0.34)'
+      ) {
+        document.execCommand('hiliteColor', false, colorCss);
+      }
       return;
     }
     document.execCommand('hiliteColor', false, colorCss);
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount) {
+      this.savedRange = sel.getRangeAt(0).cloneRange();
+    }
   }
 
   wrapSelectionWithClass(tag, className) {
@@ -688,6 +877,11 @@ export class RichEditorController {
       document.querySelectorAll(`[data-cmd="${cmd}"]`).forEach((btn) => {
         btn.classList.toggle('active', state);
       });
+    });
+
+    const hasHighlight = !!this.getActiveHighlightColor();
+    document.querySelectorAll('[data-cmd="highlight"]').forEach((btn) => {
+      btn.classList.toggle('active', hasHighlight);
     });
   }
 
