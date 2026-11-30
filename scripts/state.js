@@ -2,7 +2,7 @@
    COLORATURA — Application State & Persistence Store
    ========================================================================== */
 
-const STORAGE_KEY = 'coloratura_author_canvas_v2';
+const STORAGE_KEY = 'coloratura_author_canvas_v3';
 
 export function uid(prefix = 'id') {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -20,7 +20,7 @@ function createInitialState() {
   const manuscriptId = uid('ms');
 
   return {
-    theme: 'veil-paper', // 'veil-paper' | 'blush-veil' | 'cocoa-nocturne'
+    theme: 'raw-cream', // 'raw-cream' | 'warm-oat' | 'slate-mist' | 'deep-umber'
     paperFinish: 'cotton', // 'cotton' | 'ruled' | 'margin' | 'smooth'
     showFrontispiece: true,
     activeView: 'editor', // 'editor' | 'canvas'

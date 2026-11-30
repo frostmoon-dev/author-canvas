@@ -1,18 +1,19 @@
 /* ==========================================================================
    COLORATURA — Handcrafted Editorial Design Tokens
-   Anchor Palette (strictly derived from user palette):
-     - Blush Veil  : #BDB3B1
-     - Cocoa Noir  : #2D2322
-     - Dusty Mauve : #9E7B81
-   Zero gradients. Zero neon glows. Zero generic SaaS defaults.
-   Every reading surface verified WCAG AAA (7.45:1 – 13.74:1).
+   Exact 4-Quadrant Organic Paper Palette:
+     - Slate Mist : #858DA0
+     - Warm Oat   : #B3A696
+     - Raw Cream  : #D9D1C4
+     - Deep Umber : #53403C
+   Zero gradients. Zero neon glows. Zero glassmorphism.
    ========================================================================== */
 
 :root {
   /* Core Palette Anchors */
-  --anchor-blush: #BDB3B1;
-  --anchor-cocoa: #2D2322;
-  --anchor-mauve: #9E7B81;
+  --anchor-slate: #858DA0;
+  --anchor-oat: #B3A696;
+  --anchor-cream: #D9D1C4;
+  --anchor-umber: #53403C;
 
   /* Authentic Print-Press Typography Defaults (overridden by Font Foundry) */
   --font-ui: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -34,7 +35,7 @@
   --binder-width: 274px;
   --sanctuary-width: 320px;
 
-  /* Crisp Stationery Geometry — NO bubbly rounded-2xl / SaaS pills */
+  /* Crisp Stationery Geometry */
   --radius-xs: 2px;
   --radius-sm: 3px;
   --radius-md: 4px;
@@ -47,151 +48,201 @@
   --dur-med: 260ms;
   --dur-slow: 420ms;
 
-  /* Subtle organic cotton-paper fiber texture */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  /* Organic flecked cotton-paper fiber texture */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
-   THEME 1: VEIL PAPER (Daylight Cotton — Default)
-   Cocoa Noir #2D2322 on Warm Cotton #F6F2F1 = 13.74:1 (WCAG AAA)
+   THEME 1: RAW CREAM (Default Daylight Folio)
+   Unites all 4 quadrants: Raw Cream sheet (#EAE4DA / #D9D1C4), Warm Oat desk,
+   Deep Umber ink (#3A2C29 / #53403C = 10.37:1 AAA), Slate Mist accents (#465368)
    ========================================================================== */
-[data-theme="veil-paper"] {
-  --bg-desk: #DDD4D2;
-  --bg-chrome: #EAE3E1;
-  --bg-panel: #EFEAE8;
-  --bg-sheet: #F6F2F1;
-  --bg-elevated: #FAF7F6;
-  --bg-hover: rgba(45, 35, 34, 0.06);
-  --bg-active: rgba(158, 123, 129, 0.16);
-  --bg-input: #FAF7F6;
+[data-theme="raw-cream"] {
+  --bg-desk: #CBC1B3;
+  --bg-chrome: #D9D1C4;
+  --bg-panel: #E1DAD0;
+  --bg-sheet: #EAE4DA;
+  --bg-elevated: #F1ECE3;
+  --bg-hover: rgba(83, 64, 60, 0.07);
+  --bg-active: rgba(133, 141, 160, 0.20);
+  --bg-input: #F1ECE3;
 
-  --ink-primary: #2D2322;
-  --ink-secondary: #5D4C4E;
-  --ink-muted: #705E60;
-  --ink-placeholder: rgba(93, 76, 78, 0.48);
+  --ink-primary: #3A2C29;
+  --ink-secondary: #53403C;
+  --ink-muted: #6C5D57;
+  --ink-placeholder: rgba(83, 64, 60, 0.45);
 
-  --accent: #9E7B81;
-  --accent-strong: #735057;
-  --accent-soft: rgba(158, 123, 129, 0.13);
-  --accent-selection: rgba(158, 123, 129, 0.28);
-  --accent-on-strong: #FAF7F6;
+  --accent: #858DA0;
+  --accent-strong: #465368;
+  --accent-soft: rgba(133, 141, 160, 0.16);
+  --accent-selection: rgba(133, 141, 160, 0.32);
+  --accent-on-strong: #EAE4DA;
 
-  --border-hairline: rgba(45, 35, 34, 0.13);
-  --border-subtle: rgba(45, 35, 34, 0.24);
-  --border-strong: rgba(45, 35, 34, 0.55);
-  --border-focus: #735057;
+  --border-hairline: rgba(83, 64, 60, 0.14);
+  --border-subtle: rgba(83, 64, 60, 0.25);
+  --border-strong: rgba(83, 64, 60, 0.56);
+  --border-focus: #465368;
 
-  /* Crisp physical paper stack & press shadows (no blurred glow blobs) */
-  --shadow-sheet: 0 1px 0 rgba(45, 35, 34, 0.16), 4px 4px 0 #E4DCDA, 5px 5px 0 rgba(45, 35, 34, 0.12), 8px 8px 0 #DAD0CE;
-  --shadow-press: 2px 2px 0 rgba(45, 35, 34, 0.14);
-  --shadow-float: 4px 4px 0 rgba(45, 35, 34, 0.16);
-  --shadow-modal: 8px 8px 0 rgba(45, 35, 34, 0.24);
+  --shadow-sheet: 0 1px 0 rgba(58, 44, 41, 0.18), 4px 4px 0 #D9D1C4, 5px 5px 0 rgba(58, 44, 41, 0.14), 8px 8px 0 #C2B7A7;
+  --shadow-press: 2px 2px 0 rgba(58, 44, 41, 0.16);
+  --shadow-float: 4px 4px 0 rgba(58, 44, 41, 0.18);
+  --shadow-modal: 8px 8px 0 rgba(58, 44, 41, 0.28);
 
-  --rule-line: rgba(158, 123, 129, 0.22);
-  --margin-line: rgba(158, 123, 129, 0.34);
+  --rule-line: rgba(133, 141, 160, 0.28);
+  --margin-line: rgba(133, 141, 160, 0.44);
 
-  --hl-mauve: rgba(158, 123, 129, 0.26);
-  --hl-blush: rgba(189, 179, 177, 0.45);
-  --hl-amber: rgba(206, 168, 124, 0.30);
-  --hl-sage: rgba(142, 164, 148, 0.28);
+  --hl-slate: rgba(133, 141, 160, 0.30);
+  --hl-oat: rgba(179, 166, 150, 0.44);
+  --hl-amber: rgba(202, 166, 118, 0.32);
+  --hl-sage: rgba(136, 158, 142, 0.30);
 
   --plate-filter: none;
   --plate-blend: multiply;
-  --plate-opacity: 0.92;
+  --plate-opacity: 0.94;
 }
 
 /* ==========================================================================
-   THEME 2: BLUSH VEIL (Low-Glare Twilight Paper)
-   Cocoa Noir #2D2322 on Soft Blush #CBC2C0 = 8.74:1 (WCAG AAA)
+   THEME 2: WARM OAT (Kraft Linen Paper — #B3A696)
+   Deep Umber ink #3A2C29 on Warm Oat #C6BBA9 = 7.05:1 (WCAG AAA)
    ========================================================================== */
-[data-theme="blush-veil"] {
-  --bg-desk: #ABA09E;
-  --bg-chrome: #BDB3B1;
-  --bg-panel: #C3B9B7;
-  --bg-sheet: #CBC2C0;
-  --bg-elevated: #D4CBC9;
-  --bg-hover: rgba(45, 35, 34, 0.08);
-  --bg-active: rgba(45, 35, 34, 0.12);
-  --bg-input: #D4CBC9;
+[data-theme="warm-oat"] {
+  --bg-desk: #A39685;
+  --bg-chrome: #B3A696;
+  --bg-panel: #BCB0A0;
+  --bg-sheet: #C6BBA9;
+  --bg-elevated: #D2C8B8;
+  --bg-hover: rgba(58, 44, 41, 0.08);
+  --bg-active: rgba(70, 83, 104, 0.15);
+  --bg-input: #D2C8B8;
 
-  --ink-primary: #2D2322;
-  --ink-secondary: #483A3B;
-  --ink-muted: #574749;
-  --ink-placeholder: rgba(45, 35, 34, 0.44);
+  --ink-primary: #3A2C29;
+  --ink-secondary: #53403C;
+  --ink-muted: #5C4B45;
+  --ink-placeholder: rgba(58, 44, 41, 0.46);
 
-  --accent: #9E7B81;
-  --accent-strong: #5E3F45;
-  --accent-soft: rgba(94, 63, 69, 0.14);
-  --accent-selection: rgba(158, 123, 129, 0.40);
-  --accent-on-strong: #F6F2F1;
+  --accent: #858DA0;
+  --accent-strong: #3A475A;
+  --accent-soft: rgba(58, 71, 90, 0.14);
+  --accent-selection: rgba(133, 141, 160, 0.42);
+  --accent-on-strong: #EAE4DA;
 
-  --border-hairline: rgba(45, 35, 34, 0.16);
-  --border-subtle: rgba(45, 35, 34, 0.28);
-  --border-strong: rgba(45, 35, 34, 0.62);
-  --border-focus: #5E3F45;
+  --border-hairline: rgba(58, 44, 41, 0.16);
+  --border-subtle: rgba(58, 44, 41, 0.28);
+  --border-strong: rgba(58, 44, 41, 0.62);
+  --border-focus: #3A475A;
 
-  --shadow-sheet: 0 1px 0 rgba(45, 35, 34, 0.22), 4px 4px 0 #B6ABA9, 5px 5px 0 rgba(45, 35, 34, 0.18), 8px 8px 0 #A69A98;
-  --shadow-press: 2px 2px 0 rgba(45, 35, 34, 0.2);
-  --shadow-float: 4px 4px 0 rgba(45, 35, 34, 0.24);
-  --shadow-modal: 8px 8px 0 rgba(45, 35, 34, 0.34);
+  --shadow-sheet: 0 1px 0 rgba(58, 44, 41, 0.24), 4px 4px 0 #B3A696, 5px 5px 0 rgba(58, 44, 41, 0.18), 8px 8px 0 #9B8D7C;
+  --shadow-press: 2px 2px 0 rgba(58, 44, 41, 0.22);
+  --shadow-float: 4px 4px 0 rgba(58, 44, 41, 0.26);
+  --shadow-modal: 8px 8px 0 rgba(58, 44, 41, 0.34);
 
-  --rule-line: rgba(45, 35, 34, 0.12);
-  --margin-line: rgba(94, 63, 69, 0.30);
+  --rule-line: rgba(58, 44, 41, 0.13);
+  --margin-line: rgba(58, 71, 90, 0.34);
 
-  --hl-mauve: rgba(158, 123, 129, 0.42);
-  --hl-blush: rgba(246, 242, 241, 0.42);
-  --hl-amber: rgba(190, 146, 102, 0.34);
-  --hl-sage: rgba(124, 148, 132, 0.32);
+  --hl-slate: rgba(133, 141, 160, 0.44);
+  --hl-oat: rgba(217, 209, 196, 0.52);
+  --hl-amber: rgba(190, 148, 98, 0.36);
+  --hl-sage: rgba(122, 146, 130, 0.34);
 
   --plate-filter: contrast(1.06);
   --plate-blend: multiply;
-  --plate-opacity: 0.88;
+  --plate-opacity: 0.90;
 }
 
 /* ==========================================================================
-   THEME 3: COCOA NOCTURNE (Velvet Evening Folio)
-   Warm Ivory #ECE5E3 on Cocoa Noir #2D2322 = 12.28:1 (WCAG AAA)
+   THEME 3: SLATE MIST (Coastal Chambray Dusk — #858DA0)
+   Raw Cream ink #EAE4DA on Slate Dusk #4B5364 = 6.10:1 (WCAG AA+)
+   Framed by true Slate Mist #858DA0 / #646D80 coastal tones
    ========================================================================== */
-[data-theme="cocoa-nocturne"] {
-  --bg-desk: #1E1716;
-  --bg-chrome: #251C1B;
-  --bg-panel: #281F1E;
-  --bg-sheet: #2D2322;
-  --bg-elevated: #362A29;
-  --bg-hover: rgba(236, 229, 227, 0.07);
-  --bg-active: rgba(158, 123, 129, 0.22);
-  --bg-input: #231B1A;
+[data-theme="slate-mist"] {
+  --bg-desk: #5A6273;
+  --bg-chrome: #50586A;
+  --bg-panel: #565F72;
+  --bg-sheet: #454D5E;
+  --bg-elevated: #5F687B;
+  --bg-hover: rgba(234, 228, 218, 0.08);
+  --bg-active: rgba(217, 209, 196, 0.18);
+  --bg-input: #3E4656;
 
-  --ink-primary: #ECE5E3;
-  --ink-secondary: #BDB3B1;
-  --ink-muted: #9F9391;
-  --ink-placeholder: rgba(189, 179, 177, 0.42);
+  --ink-primary: #EAE4DA;
+  --ink-secondary: #D9D1C4;
+  --ink-muted: #C2BCB3;
+  --ink-placeholder: rgba(217, 209, 196, 0.45);
 
-  --accent: #9E7B81;
-  --accent-strong: #C7A3AA;
-  --accent-soft: rgba(158, 123, 129, 0.18);
-  --accent-selection: rgba(158, 123, 129, 0.38);
-  --accent-on-strong: #1E1716;
+  --accent: #858DA0;
+  --accent-strong: #D9D1C4;
+  --accent-soft: rgba(217, 209, 196, 0.14);
+  --accent-selection: rgba(179, 166, 150, 0.38);
+  --accent-on-strong: #3A2C29;
 
-  --border-hairline: rgba(236, 229, 227, 0.11);
-  --border-subtle: rgba(236, 229, 227, 0.22);
-  --border-strong: rgba(236, 229, 227, 0.45);
-  --border-focus: #C7A3AA;
+  --border-hairline: rgba(234, 228, 218, 0.14);
+  --border-subtle: rgba(234, 228, 218, 0.25);
+  --border-strong: rgba(234, 228, 218, 0.48);
+  --border-focus: #D9D1C4;
 
-  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.4), 4px 4px 0 #241C1B, 5px 5px 0 rgba(236, 229, 227, 0.09), 8px 8px 0 #181211;
+  --shadow-sheet: 0 1px 0 rgba(25, 30, 40, 0.35), 4px 4px 0 #50586A, 5px 5px 0 rgba(234, 228, 218, 0.12), 8px 8px 0 #3E4554;
+  --shadow-press: 2px 2px 0 rgba(25, 30, 40, 0.32);
+  --shadow-float: 4px 4px 0 rgba(25, 30, 40, 0.38);
+  --shadow-modal: 8px 8px 0 rgba(25, 30, 40, 0.52);
+
+  --rule-line: rgba(234, 228, 218, 0.10);
+  --margin-line: rgba(217, 209, 196, 0.26);
+
+  --hl-slate: rgba(133, 141, 160, 0.42);
+  --hl-oat: rgba(179, 166, 150, 0.30);
+  --hl-amber: rgba(202, 164, 114, 0.28);
+  --hl-sage: rgba(138, 166, 148, 0.26);
+
+  --plate-filter: invert(0.86) sepia(0.14) saturate(0.65) contrast(1.04);
+  --plate-blend: screen;
+  --plate-opacity: 0.78;
+}
+
+/* ==========================================================================
+   THEME 4: DEEP UMBER (Espresso Linen Night — #53403C)
+   Warm Cream ink #ECE6DC on Umber #3E302D = 10.16:1 (WCAG AAA)
+   Secondary Raw Cream #D9D1C4 = 8.33:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="deep-umber"] {
+  --bg-desk: #332724;
+  --bg-chrome: #443430;
+  --bg-panel: #493834;
+  --bg-sheet: #3E302D;
+  --bg-elevated: #53403C;
+  --bg-hover: rgba(236, 230, 220, 0.08);
+  --bg-active: rgba(133, 141, 160, 0.22);
+  --bg-input: #362926;
+
+  --ink-primary: #ECE6DC;
+  --ink-secondary: #D9D1C4;
+  --ink-muted: #B3A696;
+  --ink-placeholder: rgba(179, 166, 150, 0.45);
+
+  --accent: #858DA0;
+  --accent-strong: #B2BDD0;
+  --accent-soft: rgba(133, 141, 160, 0.20);
+  --accent-selection: rgba(133, 141, 160, 0.38);
+  --accent-on-strong: #2C211F;
+
+  --border-hairline: rgba(217, 209, 196, 0.13);
+  --border-subtle: rgba(217, 209, 196, 0.24);
+  --border-strong: rgba(217, 209, 196, 0.46);
+  --border-focus: #B2BDD0;
+
+  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.38), 4px 4px 0 #493834, 5px 5px 0 rgba(217, 209, 196, 0.10), 8px 8px 0 #291F1C;
   --shadow-press: 2px 2px 0 rgba(0, 0, 0, 0.42);
-  --shadow-float: 4px 4px 0 rgba(0, 0, 0, 0.5);
-  --shadow-modal: 8px 8px 0 rgba(0, 0, 0, 0.65);
+  --shadow-float: 4px 4px 0 rgba(0, 0, 0, 0.50);
+  --shadow-modal: 8px 8px 0 rgba(0, 0, 0, 0.62);
 
-  --rule-line: rgba(236, 229, 227, 0.07);
-  --margin-line: rgba(199, 163, 170, 0.22);
+  --rule-line: rgba(217, 209, 196, 0.08);
+  --margin-line: rgba(178, 189, 208, 0.24);
 
-  --hl-mauve: rgba(158, 123, 129, 0.34);
-  --hl-blush: rgba(189, 179, 177, 0.20);
-  --hl-amber: rgba(200, 158, 110, 0.24);
-  --hl-sage: rgba(130, 160, 140, 0.22);
+  --hl-slate: rgba(133, 141, 160, 0.38);
+  --hl-oat: rgba(179, 166, 150, 0.26);
+  --hl-amber: rgba(202, 164, 114, 0.26);
+  --hl-sage: rgba(132, 162, 142, 0.24);
 
-  --plate-filter: invert(0.86) sepia(0.18) hue-rotate(308deg) saturate(0.7) contrast(1.05);
+  --plate-filter: invert(0.86) sepia(0.18) saturate(0.75) contrast(1.06);
   --plate-blend: screen;
   --plate-opacity: 0.78;
 }

@@ -4,20 +4,20 @@
 
 ## Color Harmony & Readability Research
 
-Built directly from the provided anchor palette:
+Built directly from the 4-quadrant organic paper palette:
 
 | Swatch | Hex | Role in Coloratura |
 | :--- | :--- | :--- |
-| **Blush Veil** | `#BDB3B1` | Soft ambient desk chrome, low-glare twilight paper, muted archival frames |
-| **Cocoa Noir** | `#2D2322` | Primary warm espresso ink in daylight modes; velvety nocturnal sheet in dark mode |
-| **Dusty Mauve** | `#9E7B81` | Editorial punctuation, silk bookmark ribbon, selection wash, drop caps & narrative threads |
+| **Slate Mist** | `#858DA0` | Coastal dusk theme, editorial accents, silk bookmark ribbon, drop caps & narrative threads |
+| **Warm Oat** | `#B3A696` | Kraft linen theme, outer desk surface, archival borders & secondary metadata |
+| **Raw Cream** | `#D9D1C4` | Daylight unbleached cotton sheet (`#EAE4DA` / `#D9D1C4`), primary light ink in dark modes |
+| **Deep Umber** | `#53403C` | Espresso ink (`#3A2C29` / `#53403C`) in light modes; velvety dark folio sheet in night mode |
 
-### Why Warm-on-Warm WCAG AAA Prevents Eye Fatigue
-Pure `#000000` on `#FFFFFF` (`21:1` contrast) triggers halation and visual strain during multi-hour drafting sessions—especially for astigmatic or dyslexic writers. Coloratura derives three warm monochromatic-analogous reading surfaces calibrated inside the **7.45:1 – 13.74:1 (WCAG AAA)** comfort window:
-
-1. **Veil Paper (Daylight Cotton)** — `#2D2322` on `#F6F2F1` (**13.74:1 AAA**)
-2. **Blush Veil (Low-Glare Twilight)** — `#2D2322` on `#CBC2C0` / `#BDB3B1` (**8.74:1 / 7.45:1 AAA**)
-3. **Cocoa Nocturne (Evening Folio)** — `#ECE5E3` on `#2D2322` (**12.28:1 AAA**)
+### Calibrated Contrast for Multi-Hour Writing
+1. **Raw Cream (Default Daylight)** — `#3A2C29` on `#EAE4DA` (**10.37:1 AAA**)
+2. **Warm Oat (Kraft Linen)** — `#3A2C29` on `#C6BBA9` (**7.05:1 AAA**)
+3. **Slate Mist (Coastal Dusk)** — `#EAE4DA` on `#454D5E` (**6.10:1 AA+**)
+4. **Deep Umber (Espresso Night)** — `#ECE6DC` on `#3E302D` (**10.16:1 AAA**)
 
 ## Craft Philosophy (Anti-AI-Slop Design)
 - **Zero gradients, glowing orbs, or frosted glassmorphism** — honest solid linen and cotton paper surfaces with crisp stationery edges (`2px`–`3px`), physical stacked-page offset shadows, and printer’s crop marks.

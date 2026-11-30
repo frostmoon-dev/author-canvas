@@ -92,16 +92,16 @@ export function exportAsHtml() {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=${hEnc}:ital,wght@0,400;0,600;1,400&family=${bEnc}:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body { background: #F6F2F1; color: #2D2322; font-family: '${bodyFont}', Georgia, serif; font-size: 19px; line-height: 1.78; margin: 0; padding: 64px 24px; }
-    main { max-width: 66ch; margin: 0 auto; }
-    h1, h2, h3 { font-family: '${headingFont}', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
-    .subtitle { font-style: italic; color: #5D4C4E; margin-top: -8px; margin-bottom: 32px; }
-    blockquote { border-left: 2.5px solid #9E7B81; margin: 1.4em 0; padding-left: 20px; font-style: italic; color: #5D4C4E; }
-    .block-epigraph { text-align: right; font-style: italic; color: #5D4C4E; border-right: 2px solid #BDB3B1; padding-right: 16px; margin-bottom: 2em; }
+    body { background: #EAE4DA; color: #3A2C29; font-family: '${bodyFont}', Georgia, serif; font-size: 19px; line-height: 1.78; margin: 0; padding: 64px 24px; }
+    main { max-width: 64ch; margin: 0 auto; }
+    h1, h2, h3 { font-family: '${headingFont}', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+    .subtitle { font-style: italic; color: #53403C; margin-top: -8px; margin-bottom: 32px; }
+    blockquote { border-top: 1px solid #B3A696; border-bottom: 1px solid #B3A696; margin: 1.5em 1em; padding: 14px 8px; font-style: italic; color: #53403C; }
+    .block-epigraph { text-align: right; font-style: italic; color: #53403C; border-bottom: 1px solid #B3A696; padding-bottom: 10px; margin-bottom: 2em; }
     .block-verse { margin-left: 1.8em; white-space: pre-wrap; font-style: italic; }
-    .scene-break { text-align: center; letter-spacing: 0.6em; color: #735057; margin: 2em 0; }
-    .drop-cap::first-letter { font-family: '${headingFont}', Georgia, serif; float: left; font-size: 3.5em; line-height: 0.85; padding: 4px 10px 0 0; color: #735057; }
-    .chapter-rule { border: none; border-top: 1px solid #BDB3B1; width: 35%; margin: 4em auto; }
+    .scene-break { text-align: center; letter-spacing: 0.6em; color: #465368; margin: 2em 0; }
+    .drop-cap::first-letter { font-family: '${headingFont}', Georgia, serif; float: left; font-size: 3.6em; line-height: 0.82; padding: 4px 10px 0 0; color: #465368; }
+    .chapter-rule { border: none; border-top: 1px solid #B3A696; width: 35%; margin: 4em auto; }
   </style>
 </head>
 <body>

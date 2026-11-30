@@ -237,9 +237,10 @@
   outline-offset: 1.5px;
 }
 
-.theme-dot[data-set-theme="veil-paper"] { background: #F6F2F1; }
-.theme-dot[data-set-theme="blush-veil"] { background: #BDB3B1; }
-.theme-dot[data-set-theme="cocoa-nocturne"] { background: #2D2322; border-color: rgba(236, 229, 227, 0.45); }
+.theme-dot[data-set-theme="raw-cream"] { background: #D9D1C4; }
+.theme-dot[data-set-theme="warm-oat"] { background: #B3A696; }
+.theme-dot[data-set-theme="slate-mist"] { background: #858DA0; }
+.theme-dot[data-set-theme="deep-umber"] { background: #53403C; border-color: rgba(234, 228, 218, 0.45); }
 
 /* --- TYPESETTER'S FORMATTING RIBBON --- */
 .format-ribbon {
@@ -1080,7 +1081,7 @@
 /* Paper Finish & Color Harmony Swatches */
 .harmony-swatches {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 7px;
   margin: 10px 0 14px;
 }

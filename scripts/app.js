@@ -483,11 +483,12 @@ function boot() {
     dot.addEventListener('click', () => {
       applyTheme(dot.dataset.setTheme);
       const names = {
-        'veil-paper': 'Veil Paper (13.74:1 AAA)',
-        'blush-veil': 'Blush Veil (8.74:1 AAA)',
-        'cocoa-nocturne': 'Cocoa Nocturne (12.28:1 AAA)'
+        'raw-cream': 'Raw Cream (10.37:1 AAA)',
+        'warm-oat': 'Warm Oat (7.05:1 AAA)',
+        'slate-mist': 'Slate Mist (6.10:1 AA+)',
+        'deep-umber': 'Deep Umber (10.16:1 AAA)'
       };
-      showToast(`Palette shifted to ${names[dot.dataset.setTheme]}`);
+      showToast(`Paper shifted to ${names[dot.dataset.setTheme]}`);
     });
   });
 

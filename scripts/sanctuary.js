@@ -45,23 +45,29 @@ const PROMPTS = {
 };
 
 const THEME_SPECS = {
-  'veil-paper': {
-    name: 'Veil Paper',
-    ratio: '13.74 : 1',
+  'raw-cream': {
+    name: 'Raw Cream',
+    ratio: '10.37 : 1',
     grade: 'WCAG AAA',
-    note: 'Warm cotton-blush paper (#F6F2F1) paired with deep Cocoa Noir ink (#2D2322). Eliminates blue-light glare and 21:1 halation.'
+    note: 'Unbleached raw cream paper (#EAE4DA / #D9D1C4) with Deep Umber ink (#3A2C29 / #53403C) and Slate Mist punctuation (#465368).'
   },
-  'blush-veil': {
-    name: 'Blush Veil',
-    ratio: '8.74 : 1',
+  'warm-oat': {
+    name: 'Warm Oat',
+    ratio: '7.05 : 1',
     grade: 'WCAG AAA',
-    note: 'Mid-luminance twilight paper directly grounded in Blush Veil (#CBC2C0 / #BDB3B1). Ideal for migraine-sensitive or late-afternoon sessions.'
+    note: 'Kraft oat linen (#C6BBA9 / #B3A696) paired with Deep Umber ink (#3A2C29). Soft low-glare tone for long afternoon sessions.'
   },
-  'cocoa-nocturne': {
-    name: 'Cocoa Nocturne',
-    ratio: '12.28 : 1',
+  'slate-mist': {
+    name: 'Slate Mist',
+    ratio: '6.10 : 1',
+    grade: 'WCAG AA+',
+    note: 'Coastal chambray slate (#454D5E / #858DA0) with warm Raw Cream ink (#EAE4DA) for quiet dusk drafting.'
+  },
+  'deep-umber': {
+    name: 'Deep Umber',
+    ratio: '10.16 : 1',
     grade: 'WCAG AAA',
-    note: 'Velvety Cocoa Noir (#2D2322) nocturnal canvas with warm Blush Veil ivory ink (#ECE5E3) for unhurried midnight drafting.'
+    note: 'Espresso linen night folio (#3E302D / #53403C) paired with Warm Cream ink (#ECE6DC / #D9D1C4) and pale Slate accents.'
   }
 };
 
@@ -361,7 +367,7 @@ export class SanctuaryController {
     if (fGoalText) fGoalText.textContent = `${pct}% of ${goal}`;
 
     // Harmony & Readability pane metrics
-    const spec = THEME_SPECS[store.state.theme] || THEME_SPECS['veil-paper'];
+    const spec = THEME_SPECS[store.state.theme] || THEME_SPECS['raw-cream'];
     const setEl = (id, text) => {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
