@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Unbleached Raw Cream cotton ground -->
+  <rect width="64" height="64" rx="4" fill="#EAE4DA"/>
+  <!-- Outer Deep Umber press frame & inner Slate Mist hairline -->
+  <rect x="4" y="4" width="56" height="56" rx="2" fill="none" stroke="#3A2C29" stroke-width="2.5"/>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="1" fill="none" stroke="#858DA0" stroke-width="1"/>
+  <!-- Concentric coastal ripple at base -->
+  <ellipse cx="32" cy="46.5" rx="15" ry="4.5" fill="none" stroke="#858DA0" stroke-width="1.6"/>
+  <ellipse cx="32" cy="46.5" rx="8.5" ry="2.4" fill="none" stroke="#465368" stroke-width="1.4"/>
+  <!-- Hand-inked botanical stem & leaves in Deep Umber -->
+  <path d="M32 46V16" fill="none" stroke="#3A2C29" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 35C23 35 17.5 30 17.5 22.5C24.5 22.5 30.2 27.2 32 35Z" fill="#858DA0" fill-opacity="0.32" stroke="#3A2C29" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 29C39.5 29 44.5 24.5 44.5 18C38.5 18 33.5 22.2 32 29Z" fill="#465368" fill-opacity="0.24" stroke="#3A2C29" stroke-width="2" stroke-linejoin="round"/>
+</svg>
