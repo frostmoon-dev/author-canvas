@@ -1,0 +1,758 @@
+/* ==========================================================================
+   COLORATURA — Physical Folio Writing Sheet, Silk Bookmark & Editorial Blocks
+   ========================================================================== */
+
+.editor-scroll-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 32px 24px 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Ink Flow Banner */
+.inkflow-banner {
+  width: 100%;
+  max-width: calc(var(--editor-measure) + 128px);
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-press);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.inkflow-banner.active {
+  display: flex;
+}
+
+.inkflow-timer {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-size: 15px;
+}
+
+/* Ghost Prompt Strip */
+.ghost-prompt-bar {
+  width: 100%;
+  max-width: calc(var(--editor-measure) + 128px);
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--accent-strong);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14.5px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ghost-prompt-bar.visible {
+  display: flex;
+}
+
+/* ==========================================================================
+   THE PHYSICAL FOLIO SHEET (with stacked pages, crop marks & silk bookmark)
+   ========================================================================== */
+.writing-sheet {
+  width: 100%;
+  max-width: calc(var(--editor-measure) + 136px);
+  min-height: calc(100vh - 200px);
+  flex-shrink: 0;
+  background-color: var(--bg-sheet);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1px;
+  box-shadow: var(--shadow-sheet);
+  padding: 42px 68px 96px;
+  position: relative;
+  transition: max-width var(--dur-med) var(--ease-press),
+              background-color var(--dur-slow) var(--ease-press);
+}
+
+/* Tactile Paper Stock Finishes */
+.writing-sheet[data-paper="ruled"] .editor-surface {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--editor-font-size) * var(--editor-line-height) - 1px),
+    var(--rule-line) calc(var(--editor-font-size) * var(--editor-line-height) - 1px),
+    var(--rule-line) calc(var(--editor-font-size) * var(--editor-line-height))
+  );
+  background-position: 0 0.35em;
+}
+
+.writing-sheet[data-paper="margin"] {
+  background-image:
+    linear-gradient(to right, transparent 44px, var(--margin-line) 44px, var(--margin-line) 45px, transparent 45px),
+    var(--paper-grain);
+}
+
+.writing-sheet[data-paper="smooth"] {
+  background-image: none;
+}
+
+/* Subtle Printer's Corner Crop Marks */
+.sheet-crop {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.38;
+}
+.sheet-crop.tl { top: 14px; left: 14px; border-top: 1px solid var(--ink-muted); border-left: 1px solid var(--ink-muted); }
+.sheet-crop.tr { top: 14px; right: 14px; border-top: 1px solid var(--ink-muted); border-right: 1px solid var(--ink-muted); }
+.sheet-crop.bl { bottom: 14px; left: 14px; border-bottom: 1px solid var(--ink-muted); border-left: 1px solid var(--ink-muted); }
+.sheet-crop.br { bottom: 14px; right: 14px; border-bottom: 1px solid var(--ink-muted); border-right: 1px solid var(--ink-muted); }
+
+/* Tactile Woven Silk Bookmark Ribbon (Click to save a Snapshot!) */
+.silk-bookmark-btn {
+  position: absolute;
+  top: -1px;
+  right: 36px;
+  width: 24px;
+  height: 44px;
+  background: var(--accent-strong);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transition: height 180ms var(--ease-press), background-color 180ms ease;
+  z-index: 5;
+  padding: 0;
+}
+
+.silk-bookmark-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3px;
+  right: 3px;
+  bottom: 8px;
+  border-left: 0.5px dashed rgba(246, 242, 241, 0.35);
+  border-right: 0.5px dashed rgba(246, 242, 241, 0.35);
+}
+
+.silk-bookmark-btn:hover {
+  height: 54px;
+}
+
+.silk-bookmark-btn.tugged {
+  height: 62px;
+}
+
+/* Running Book Folio Header */
+.folio-running-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  user-select: none;
+  gap: 12px;
+}
+
+.folio-running-center {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toggleable Custom Drypoint Botanical Frontispiece */
+.sheet-frontispiece {
+  margin: 0 0 26px;
+  position: relative;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 6px 0;
+  overflow: hidden;
+  transition: opacity var(--dur-med) ease;
+}
+
+.sheet-frontispiece.hidden {
+  display: none;
+}
+
+.sheet-frontispiece img {
+  width: 100%;
+  height: 158px;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+  filter: var(--plate-filter);
+  mix-blend-mode: var(--plate-blend);
+  opacity: var(--plate-opacity);
+}
+
+.frontispiece-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.frontispiece-toggle {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 780px) {
+  .editor-scroll-viewport {
+    padding: 16px 10px 100px;
+  }
+  .writing-sheet {
+    padding: 28px 22px 72px;
+  }
+  .sheet-frontispiece img {
+    height: 112px;
+  }
+}
+
+/* Chapter Title & Subtitle */
+.sheet-title-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.8vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  color: var(--ink-primary);
+  margin: 0 0 8px;
+  padding: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+.sheet-title-input::placeholder {
+  color: var(--ink-placeholder);
+}
+
+.sheet-title-input:focus {
+  outline: none;
+}
+
+.sheet-subtitle-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+  padding: 0 0 18px;
+  border-bottom: 1px double var(--border-subtle);
+}
+
+.sheet-subtitle-input::placeholder {
+  color: var(--ink-placeholder);
+}
+
+.sheet-subtitle-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   RICH TEXT CONTENT SURFACE
+   ========================================================================== */
+.editor-surface {
+  font-family: var(--font-body);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+  color: var(--ink-primary);
+  min-height: 50vh;
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  caret-color: var(--accent-strong);
+}
+
+.editor-surface:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ink-placeholder);
+  font-style: italic;
+  pointer-events: none;
+}
+
+.editor-surface p,
+.editor-surface div:not([class]) {
+  margin: 0 0 var(--editor-para-gap);
+  text-indent: var(--editor-para-indent);
+}
+
+.editor-surface.book-indent p + p {
+  text-indent: 1.85em;
+  margin-top: calc(var(--editor-para-gap) * -0.58);
+}
+
+.editor-surface h1,
+.editor-surface h2,
+.editor-surface h3 {
+  font-family: var(--font-heading);
+  color: var(--ink-primary);
+  font-weight: 400;
+  text-indent: 0 !important;
+}
+
+.editor-surface h1 {
+  font-size: 1.8em;
+  line-height: 1.24;
+  margin: 1.4em 0 0.55em;
+}
+
+.editor-surface h2 {
+  font-size: 1.38em;
+  line-height: 1.3;
+  margin: 1.3em 0 0.5em;
+}
+
+.editor-surface h3 {
+  font-size: 1.12em;
+  font-style: italic;
+  margin: 1.15em 0 0.45em;
+  color: var(--ink-secondary);
+}
+
+/* Classic Woodcut-Proportioned Drop Cap */
+.editor-surface .drop-cap {
+  text-indent: 0 !important;
+}
+
+.editor-surface .drop-cap::first-letter {
+  font-family: var(--font-heading);
+  float: left;
+  font-size: 3.7em;
+  line-height: 0.8;
+  padding: 5px 11px 2px 0;
+  font-weight: 400;
+  color: var(--accent-strong);
+}
+
+/* Pull Quote — Bookmaker's Horizontal Rules (No AI Fat Left Border!) */
+.editor-surface blockquote {
+  margin: 1.6em 1.2em;
+  padding: 14px 10px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-style: italic;
+  color: var(--ink-secondary);
+  text-indent: 0 !important;
+}
+
+/* Literary Epigraph */
+.editor-surface .block-epigraph {
+  margin: 0.8em 0 2em auto;
+  max-width: 76%;
+  text-align: right;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--ink-secondary);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  text-indent: 0 !important;
+}
+
+/* Author Marginalia Note — Tinted Slip with Crisp Label (Zero Fat Left Border!) */
+.editor-surface .block-callout {
+  margin: 1.4em 0;
+  padding: 13px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  text-indent: 0 !important;
+}
+
+/* Poetry / Verse Stanza */
+.editor-surface .block-verse {
+  margin: 1.5em 0 1.5em 2.2em;
+  white-space: pre-wrap;
+  font-style: italic;
+  line-height: 1.92;
+  text-indent: 0 !important;
+}
+
+/* Screenplay / Dialogue Cue */
+.editor-surface .block-dialogue {
+  margin: 1.2em auto;
+  max-width: 82%;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  line-height: 1.55;
+  text-indent: 0 !important;
+  border-top: 1px dotted var(--border-subtle);
+  border-bottom: 1px dotted var(--border-subtle);
+}
+
+/* Ornamental Scene Breaks */
+.editor-surface .scene-break {
+  display: block;
+  text-align: center;
+  margin: 2.1em 0;
+  letter-spacing: 0.65em;
+  color: var(--accent-strong);
+  font-family: var(--font-heading);
+  font-size: 1em;
+  user-select: none;
+  text-indent: 0 !important;
+}
+
+.editor-surface hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2em auto;
+  width: 34%;
+}
+
+/* Lists & Checklists */
+.editor-surface ul,
+.editor-surface ol {
+  margin: 0.9em 0 1.2em;
+  padding-left: 1.65em;
+}
+
+.editor-surface li {
+  margin-bottom: 0.4em;
+}
+
+.editor-surface .block-checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0;
+  text-indent: 0 !important;
+}
+
+.editor-surface .check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 0.45em;
+}
+
+.editor-surface .check-item input[type="checkbox"] {
+  margin-top: 0.44em;
+  accent-color: var(--accent-strong);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.editor-surface .check-item.done .check-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Inline Elements */
+.editor-surface a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editor-surface code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--bg-panel);
+  padding: 1px 5px;
+  border: 1px solid var(--border-hairline);
+}
+
+.editor-surface pre {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: var(--bg-panel);
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  line-height: 1.55;
+  text-indent: 0 !important;
+}
+
+.editor-surface .small-caps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.editor-surface .footnote-ref {
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  vertical-align: super;
+  color: var(--accent-strong);
+  font-weight: 700;
+  padding: 0 2px;
+  cursor: help;
+}
+
+/* Editorial Tables */
+.editor-surface table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-family: var(--font-ui);
+  font-size: 0.84em;
+  text-indent: 0 !important;
+}
+
+.editor-surface th,
+.editor-surface td {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 11px;
+  text-align: left;
+}
+
+.editor-surface th {
+  background: var(--bg-panel);
+  font-weight: 600;
+}
+
+/* Figures */
+.editor-surface .editor-figure {
+  margin: 1.6em 0;
+  text-align: center;
+  text-indent: 0 !important;
+}
+
+.editor-surface .editor-figure img {
+  max-width: 100%;
+  border: 1px solid var(--border-subtle);
+}
+
+.editor-surface .editor-figure figcaption {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.84em;
+  color: var(--ink-muted);
+}
+
+/* Focus Spotlight Mode */
+.editor-surface.focus-spotlight > * {
+  opacity: 0.26;
+  transition: opacity var(--dur-med) var(--ease-soft);
+}
+
+.editor-surface.focus-spotlight > *.active-block {
+  opacity: 1;
+}
+
+/* Colophon Shortcut Footer inside Sheet */
+.slash-hint {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  user-select: none;
+}
+
+.kbd-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+}
+
+/* --- FLOATING SELECTION BUBBLE TOOLBAR --- */
+.bubble-toolbar {
+  position: fixed;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--anchor-cocoa);
+  color: #F6F2F1;
+  box-shadow: var(--shadow-float);
+  border: 1px solid rgba(246, 242, 241, 0.24);
+  transform: translate(-50%, -100%);
+}
+
+[data-theme="cocoa-nocturne"] .bubble-toolbar {
+  background: #3E3130;
+}
+
+.bubble-toolbar.visible {
+  display: inline-flex;
+}
+
+.bubble-btn {
+  height: 27px;
+  min-width: 27px;
+  padding: 0 7px;
+  border-radius: 1px;
+  color: #ECE5E3;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bubble-btn:hover {
+  background: rgba(246, 242, 241, 0.14);
+}
+
+.bubble-btn.active {
+  background: var(--anchor-mauve);
+  color: #FAF7F6;
+}
+
+.bubble-sep {
+  width: 1px;
+  height: 15px;
+  background: rgba(246, 242, 241, 0.2);
+  margin: 0 2px;
+}
+
+/* --- SLASH COMMAND MENU (/) --- */
+.slash-menu {
+  position: fixed;
+  z-index: 85;
+  width: 288px;
+  max-height: 336px;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-float);
+  padding: 6px;
+  display: none;
+}
+
+.slash-menu.open {
+  display: block;
+}
+
+.slash-menu-head {
+  padding: 4px 8px 7px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 4px;
+}
+
+.slash-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: var(--radius-xs);
+  text-align: left;
+}
+
+.slash-item:hover,
+.slash-item.selected {
+  background: var(--bg-active);
+}
+
+.slash-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--accent-strong);
+  flex-shrink: 0;
+}
+
+.slash-text strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.slash-text span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* --- FIND & REPLACE BAR --- */
+.find-bar {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  z-index: 45;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  padding: 10px 12px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+}
+
+.find-bar.open {
+  display: flex;
+}
+
+.find-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.find-input {
+  flex: 1;
+  height: 29px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 12.5px;
+}
+
+.find-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}

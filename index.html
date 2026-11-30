@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="veil-paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coloratura — Literary Writing Folio &amp; Story Canvas</title>
+  <meta name="description" content="Coloratura is a handcrafted, WCAG AAA long-form writing folio and story canvas inspired by Ichiko Aoba. Features modern slash-command rich text editing, 42+ downloadable fonts, spatial story cards, and creative block tools.">
+
+  <!-- Print-Press Core Typography: Baskervville, Vollkorn, Karla, Courier Prime (38+ more load on demand in Type Foundry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Vollkorn:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Modular Vanilla CSS Design System -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/editor.css">
+  <link rel="stylesheet" href="styles/canvas.css">
+  <link rel="stylesheet" href="styles/modals.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Exit Stillness Mode Button -->
+    <button type="button" id="zen-exit-pill" class="zen-exit-pill" aria-label="Exit Stillness Mode">
+      <span>Exit Stillness</span>
+      <span class="kbd-chip">Esc</span>
+    </button>
+
+    <!-- ====================================================================
+         TOP EDITORIAL MASTHEAD
+         ==================================================================== -->
+    <header class="top-header" role="banner">
+      <div class="header-group">
+        <button type="button" id="btn-toggle-binder" class="icon-btn active" title="Toggle Manuscript Binder" aria-label="Toggle Manuscript Binder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <div class="brand-mark">
+          <span class="brand-stamp" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 3v18"/>
+              <path d="M12 14c-4 0-7-2.5-7-6.5 3.8 0 6.5 2.4 7 6.5Z"/>
+              <path d="M12 11c3.5 0 6.2-2.2 6.2-5.6-3.4 0-5.8 2-6.2 5.6Z"/>
+            </svg>
+          </span>
+          <span class="brand-name">Coloratura</span>
+          <span class="brand-edition">Press &amp; Folio № 01</span>
+        </div>
+      </div>
+
+      <nav class="header-group header-center" aria-label="Workspace view">
+        <div class="mode-switch" role="tablist">
+          <button type="button" id="mode-btn-editor" class="mode-btn active" data-view="editor" role="tab" aria-selected="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>The Page</span>
+          </button>
+          <button type="button" id="mode-btn-canvas" class="mode-btn" data-view="canvas" role="tab" aria-selected="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Story Canvas</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="header-group">
+        <!-- Square Paper Stock Swatches -->
+        <div class="theme-dots" role="group" aria-label="Reading theme">
+          <button type="button" class="theme-dot active" data-set-theme="veil-paper" title="Veil Paper — Daylight Cotton (13.74:1 AAA)" aria-label="Veil Paper Light Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="blush-veil" title="Blush Veil — Low-Glare Muted (#BDB3B1 · 8.74:1 AAA)" aria-label="Blush Veil Muted Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="cocoa-nocturne" title="Cocoa Nocturne — Evening Ink (#2D2322 · 12.28:1 AAA)" aria-label="Cocoa Nocturne Dark Theme"></button>
+        </div>
+
+        <button type="button" id="btn-header-fonts" class="icon-btn" title="Open Type Foundry & Downloadable Fonts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span class="icon-btn-label">Type Foundry</span>
+        </button>
+
+        <button type="button" id="btn-open-snapshots" class="icon-btn" title="Draft Snapshots & History (Ctrl+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="icon-btn-label">Snapshots</span>
+        </button>
+
+        <button type="button" id="btn-zen-mode" class="icon-btn" title="Stillness / Distraction-Free Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-export" class="primary-press-btn" title="Export or Import Manuscript">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export</span>
+        </button>
+
+        <button type="button" id="btn-toggle-sanctuary" class="icon-btn active" title="Toggle Field Notebook" aria-label="Toggle Field Notebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         TYPESETTER'S FORMATTING RIBBON
+         ==================================================================== -->
+    <div id="format-ribbon" class="format-ribbon" role="toolbar" aria-label="Rich text formatting">
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn" data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button type="button" class="ribbon-btn" data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
+      </div>
+      <span class="ribbon-sep"></span>
+
+      <div class="ribbon-group">
+        <select id="ribbon-block-style" class="ribbon-select" aria-label="Paragraph or literary block style">
+          <option value="p">Body Prose</option>
+          <option value="h1">Chapter H1</option>
+          <option value="h2">Section H2</option>
+          <option value="h3">Scene H3</option>
+          <option value="blockquote">Pull Quote</option>
+          <option value="epigraph">Literary Epigraph</option>
+          <option value="callout">Author Marginalia</option>
+          <option value="verse">Poetry Stanza</option>
+          <option value="dialogue">Screenplay Block</option>
+          <option value="pre">Monospace Fragment</option>
+        </select>
+
+        <button type="button" id="btn-open-font-studio" class="font-pill-btn" title="Choose or Download Typefaces">
+          <span id="ribbon-font-name" class="font-pill-name">Vollkorn</span>
+          <span style="font-size:10px;opacity:0.65;">▾</span>
+        </button>
+
+        <select id="ribbon-font-size" class="ribbon-select" style="max-width:68px;" title="Font Size" aria-label="Font size">
+          <option value="15">15px</option>
+          <option value="17">17px</option>
+          <option value="19" selected>19px</option>
+          <option value="21">21px</option>
+          <option value="24">24px</option>
+          <option value="27">27px</option>
+        </select>
+
+        <select id="ribbon-line-height" class="ribbon-select" style="max-width:74px;" title="Line Spacing" aria-label="Line height">
+          <option value="1.5">1.5×</option>
+          <option value="1.65">1.65×</option>
+          <option value="1.78" selected>1.78×</option>
+          <option value="2.0">2.0×</option>
+        </select>
+
+        <select id="ribbon-measure" class="ribbon-select" style="max-width:96px;" title="Line Measure" aria-label="Column width">
+          <option value="56">Narrow</option>
+          <option value="64" selected>Book 64ch</option>
+          <option value="76">Wide</option>
+        </select>
+      </div>
+      <span class="ribbon-sep"></span>
+
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn" data-cmd="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+        <button type="button" class="ribbon-btn" data-cmd="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+        <button type="button" class="ribbon-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+        <button type="button" class="ribbon-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+        <button type="button" class="ribbon-btn" data-cmd="smallCaps" title="Small Caps">Sc</button>
+        <button type="button" class="ribbon-btn" data-cmd="superscript" title="Superscript">x²</button>
+        <button type="button" class="ribbon-btn" data-cmd="subscript" title="Subscript">x₂</button>
+
+        <span class="popover-anchor">
+          <button type="button" id="btn-ink-color-pop" class="ribbon-btn" title="Ink Color">A<span style="display:inline-block;width:6px;height:6px;background:var(--accent-strong);margin-left:2px;"></span></button>
+        </span>
+        <span class="popover-anchor">
+          <button type="button" id="btn-highlight-pop" class="ribbon-btn" title="Watercolor Highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          </button>
+        </span>
+      </div>
+      <span class="ribbon-sep"></span>
+
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn" data-cmd="justifyLeft" title="Align Left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="justifyCenter" title="Align Center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="justifyRight" title="Align Right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="justifyFull" title="Justify Book Margin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="insertUnorderedList" title="Bullet List">•≡</button>
+        <button type="button" class="ribbon-btn" data-cmd="insertOrderedList" title="Numbered List">1.</button>
+        <button type="button" class="ribbon-btn" data-cmd="checklist" title="Insert Revision Checklist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </button>
+      </div>
+      <span class="ribbon-sep"></span>
+
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn" data-cmd="dropCap" title="Toggle Drop Cap on Current Paragraph">Drop</button>
+        <button type="button" class="ribbon-btn" data-cmd="sceneBreak" title="Insert Ornamental Scene Break (✦ ✦ ✦)">✦</button>
+        <button type="button" class="ribbon-btn" data-cmd="table" title="Insert Editorial Table">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="link" title="Insert Hyperlink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="image" title="Insert Figure / Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="footnote" title="Insert Footnote Marker">[¹]</button>
+        <span class="popover-anchor">
+          <button type="button" id="btn-glyph-pop" class="ribbon-btn" title="Typographic Glyphs (—, …, ❦)">— ❦</button>
+        </span>
+      </div>
+      <span class="ribbon-sep"></span>
+
+      <div class="ribbon-group">
+        <button type="button" id="btn-book-indent" class="ribbon-btn" title="Toggle Classic Book Paragraph Indentation">¶→</button>
+        <button type="button" id="btn-focus-spotlight" class="ribbon-btn" title="Focus Spotlight — dim surrounding paragraphs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button type="button" id="btn-typewriter-mode" class="ribbon-btn" title="Typewriter Carriage — center active line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="8 7 12 3 16 7"/><polyline points="8 17 12 21 16 17"/></svg>
+        </button>
+        <button type="button" id="btn-find-replace" class="ribbon-btn" title="Find & Replace (Ctrl+F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="ribbon-btn" data-cmd="removeFormat" title="Clear Inline Formatting">Tx</button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         WORKSPACE BODY
+         ==================================================================== -->
+    <div class="workspace-body">
+      <!-- LEFT: ARCHIVAL MANUSCRIPT BINDER -->
+      <aside id="binder-drawer" class="binder-drawer" aria-label="Manuscript Binder">
+        <div class="ex-libris-plate">
+          <div class="ex-libris-art" aria-hidden="true">
+            <img src="assets/bookplate.jpg" alt="Botanical etching bookplate">
+          </div>
+          <div class="ex-libris-kicker">
+            <span>Ex Libris</span>
+            <span id="binder-total-words">0 words</span>
+          </div>
+          <input type="text" id="project-title-input" class="project-title-input" aria-label="Manuscript title" placeholder="Manuscript Title…">
+          <div class="project-meta-row">
+            <select id="project-genre-select" class="project-genre-select" aria-label="Writing form">
+              <option value="Literary Novel">Literary Novel</option>
+              <option value="Short Story">Short Story</option>
+              <option value="Poetry Collection">Poetry Collection</option>
+              <option value="Personal Essay">Personal Essay</option>
+              <option value="Screenplay">Screenplay</option>
+              <option value="Speculative Fiction">Speculative Fiction</option>
+              <option value="Journal / Freewrite">Journal / Freewrite</option>
+            </select>
+            <span style="font-family:var(--font-mono);font-size:10px;">Stored locally</span>
+          </div>
+        </div>
+
+        <div id="binder-chapter-list" class="binder-list" role="list"></div>
+
+        <div class="binder-footer">
+          <button type="button" id="btn-add-chapter" class="binder-add-btn">
+            <span>＋</span>
+            <span>Add Chapter or Scene</span>
+          </button>
+          <div class="manuscript-switcher">
+            <select id="manuscript-switcher-select" class="manuscript-select" aria-label="Switch manuscript"></select>
+            <button type="button" id="btn-new-manuscript" class="soft-btn" title="Start a new manuscript" style="padding:4px 9px;">New</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER STAGE -->
+      <main class="center-stage" role="main">
+        <!-- VIEW 1: THE WRITING FOLIO -->
+        <section id="view-editor" class="view-panel active" aria-label="Writing Page">
+          <div id="find-bar" class="find-bar" role="dialog" aria-label="Find and Replace">
+            <div class="find-row">
+              <input type="text" id="find-input" class="find-input" placeholder="Find word or phrase…">
+              <span id="find-count" class="find-count"></span>
+              <button type="button" id="find-next-btn" class="soft-btn" style="padding:4px 8px;">Next</button>
+              <button type="button" id="find-close-btn" class="chapter-mini-btn" aria-label="Close Find">×</button>
+            </div>
+            <div class="find-row">
+              <input type="text" id="replace-input" class="find-input" placeholder="Replace with…">
+              <button type="button" id="replace-all-btn" class="soft-btn primary" style="padding:4px 10px;">Replace All</button>
+            </div>
+          </div>
+
+          <div id="editor-scroll-viewport" class="editor-scroll-viewport">
+            <div id="inkflow-banner" class="inkflow-banner" role="status">
+              <div>
+                <strong>Ink Flow running</strong> — Backspace is locked until the clock finishes. Write messy; edit later.
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span id="inkflow-timer" class="inkflow-timer">05:00</span>
+                <button type="button" id="inkflow-stop-btn" class="soft-btn" style="padding:4px 10px;">Stop Timer</button>
+              </div>
+            </div>
+
+            <div id="ghost-prompt-bar" class="ghost-prompt-bar">
+              <span id="ghost-prompt-text"></span>
+              <button type="button" id="ghost-prompt-dismiss" class="chapter-mini-btn" title="Dismiss card">×</button>
+            </div>
+
+            <!-- The Physical Cotton Folio Sheet -->
+            <article id="writing-sheet" class="writing-sheet" data-paper="cotton">
+              <span class="sheet-crop tl" aria-hidden="true"></span>
+              <span class="sheet-crop tr" aria-hidden="true"></span>
+              <span class="sheet-crop bl" aria-hidden="true"></span>
+              <span class="sheet-crop br" aria-hidden="true"></span>
+
+              <!-- Tactile Woven Silk Bookmark Ribbon (Click to save a Snapshot!) -->
+              <button type="button" id="silk-bookmark-btn" class="silk-bookmark-btn" title="Tug silk bookmark to save an instant Snapshot" aria-label="Save Snapshot Bookmark"></button>
+
+              <!-- Running Folio Header -->
+              <div class="folio-running-head">
+                <span id="sheet-chapter-kicker">Fol. 01 / 03</span>
+                <span id="folio-running-center" class="folio-running-center">The Salt Glass Conservatory</span>
+                <span id="folio-page-num">p. 01</span>
+              </div>
+
+              <!-- Toggleable Custom Drypoint Botanical Frontispiece -->
+              <figure id="sheet-frontispiece" class="sheet-frontispiece">
+                <img src="assets/bookplate.jpg" alt="Hand-inked lily and water ripple drypoint etching">
+                <figcaption class="frontispiece-caption">
+                  <span>Plate I · Drypoint on Unbleached Cotton</span>
+                  <button type="button" id="btn-hide-frontispiece" class="frontispiece-toggle">Hide plate</button>
+                </figcaption>
+              </figure>
+
+              <h1 style="margin:0;">
+                <textarea id="sheet-title-input" class="sheet-title-input" rows="1" placeholder="Chapter or Piece Title…" aria-label="Chapter Title"></textarea>
+              </h1>
+              <input type="text" id="sheet-subtitle-input" class="sheet-subtitle-input" placeholder="Subtitle, date, or setting note…" aria-label="Chapter Subtitle">
+
+              <div
+                id="editor-surface"
+                class="editor-surface"
+                contenteditable="true"
+                spellcheck="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Story writing canvas"
+                data-placeholder="Start writing… or type / for headings, drop caps, epigraphs, verse stanzas, tables, or scene breaks."
+              ></div>
+
+              <div class="slash-hint">
+                <span><span class="kbd-chip">/</span> blocks · <span class="kbd-chip">--</span> em-dash (—) · <span class="kbd-chip">...</span> ellipsis (…)</span>
+                <span><span class="kbd-chip">Ctrl+S</span> snapshot · <span class="kbd-chip">Ctrl+F</span> find</span>
+              </div>
+            </article>
+          </div>
+          <input type="file" id="inline-image-upload" accept="image/*" class="sr-only">
+        </section>
+
+        <!-- VIEW 2: SPATIAL STORY CANVAS -->
+        <section id="view-canvas" class="view-panel" aria-label="Spatial Story Canvas">
+          <div class="canvas-toolbar">
+            <div class="canvas-toolbar-group">
+              <span style="font-family:var(--font-heading);font-style:italic;font-size:14px;color:var(--ink-secondary);margin-right:4px;">Pin card:</span>
+              <button type="button" class="soft-btn" data-add-card="scene">＋ Scene Beat</button>
+              <button type="button" class="soft-btn" data-add-card="character">＋ Character</button>
+              <button type="button" class="soft-btn" data-add-card="setting">＋ Setting</button>
+              <button type="button" class="soft-btn" data-add-card="sensory">＋ Sensory Motif</button>
+              <button type="button" class="soft-btn" data-add-card="thread">＋ Plot Thread</button>
+            </div>
+            <div class="canvas-toolbar-group" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">
+              <span>Drag headers to arrange · Click ☍ on two cards to tie a thread</span>
+            </div>
+          </div>
+
+          <div id="canvas-viewport" class="canvas-viewport">
+            <div id="canvas-world" class="canvas-world">
+              <svg id="canvas-threads-svg" class="canvas-threads-svg"></svg>
+              <div id="canvas-cards-layer"></div>
+            </div>
+            <div class="canvas-zoom-pill">
+              <button type="button" id="canvas-zoom-out" class="chapter-mini-btn" title="Zoom out">−</button>
+              <span id="canvas-zoom-label" style="min-width:38px;text-align:center;">100%</span>
+              <button type="button" id="canvas-zoom-in" class="chapter-mini-btn" title="Zoom in">＋</button>
+              <button type="button" id="canvas-zoom-reset" class="card-link-action">Reset</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT: CONTINUOUS FIELD NOTEBOOK (CREATIVE BLOCK ATELIER) -->
+      <aside id="sanctuary-drawer" class="sanctuary-drawer" aria-label="Field Notebook and Writer's Block Tools">
+        <div class="sanctuary-tabs" role="tablist">
+          <button type="button" class="sanctuary-tab active" data-sanctuary-tab="muse" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Deck</span>
+          </button>
+          <button type="button" class="sanctuary-tab" data-sanctuary-tab="sound" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Sound</span>
+          </button>
+          <button type="button" class="sanctuary-tab" data-sanctuary-tab="vault" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Vault</span>
+          </button>
+          <button type="button" class="sanctuary-tab" data-sanctuary-tab="harmony" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+            <span>Paper</span>
+          </button>
+        </div>
+
+        <div class="sanctuary-content">
+          <!-- TAB 1: INDEX DECK, INK TIMER & TIDE RIPPLE -->
+          <div id="sanctuary-pane-muse" class="sanctuary-pane active">
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Oblique Card Deck</h2>
+                <span class="section-numeral">№ 01</span>
+              </div>
+              <p class="atelier-card-sub">Draw a lateral card when a scene stalls.</p>
+              <div class="chip-row">
+                <button type="button" class="filter-chip active" data-prompt-cat="coloratura">Coloratura</button>
+                <button type="button" class="filter-chip" data-prompt-cat="sensory">Sensory</button>
+                <button type="button" class="filter-chip" data-prompt-cat="dialogue">Dialogue</button>
+                <button type="button" class="filter-chip" data-prompt-cat="shift">Scene Shift</button>
+                <button type="button" class="filter-chip" data-prompt-cat="character">Character</button>
+              </div>
+              <div id="index-prompt-card" class="index-prompt-card">
+                <div class="index-card-top">
+                  <span id="prompt-card-cat">coloratura</span>
+                  <span id="prompt-card-serial">№ 01 / 05</span>
+                </div>
+                <p id="muse-prompt-text" class="prompt-quote"></p>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="muse-next-prompt" class="soft-btn">Draw Card</button>
+                <button type="button" id="muse-whisper-prompt" class="soft-btn">Pin Above</button>
+                <button type="button" id="muse-insert-prompt" class="soft-btn primary">Paste Line</button>
+              </div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">No-Backspace Timer</h2>
+                <span class="section-numeral">№ 02</span>
+              </div>
+              <p class="atelier-card-sub">Locks Backspace while the clock runs. Write rough now, revise once the page is warm.</p>
+              <div class="btn-row">
+                <button type="button" class="soft-btn" data-inkflow-mins="3">3 min</button>
+                <button type="button" class="soft-btn primary" data-inkflow-mins="5">5 min</button>
+                <button type="button" class="soft-btn" data-inkflow-mins="10">10 min</button>
+              </div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Water Ripple Pause</h2>
+                <span class="section-numeral">№ 03</span>
+              </div>
+              <div id="breath-stage" class="breath-stage">
+                <div class="breath-svg-wrap" aria-hidden="true">
+                  <svg class="ripple-svg" viewBox="0 0 132 110">
+                    <ellipse class="ripple-ring r3" cx="66" cy="55" rx="46" ry="30" />
+                    <ellipse class="ripple-ring r2" cx="66" cy="55" rx="31" ry="20" />
+                    <ellipse class="ripple-ring r1" cx="66" cy="55" rx="17" ry="11" />
+                    <circle class="ripple-core" cx="66" cy="55" r="3" />
+                  </svg>
+                </div>
+                <div id="breath-cue" class="breath-cue">Step back for one quiet minute (4–4–6).</div>
+                <button type="button" id="breath-toggle-btn" class="soft-btn">Start 4–4–6 Pause</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 2: AMBIENT SOUNDSCAPE -->
+          <div id="sanctuary-pane-sound" class="sanctuary-pane">
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Room Soundscape</h2>
+                <span class="section-numeral">Web Audio</span>
+              </div>
+              <p class="atelier-card-sub">Generated live in your browser—acoustic textures inspired by Ichiko Aoba’s <em>Coloratura</em>.</p>
+
+              <div class="btn-row" style="margin-bottom:14px;">
+                <button type="button" id="sound-preset-coloratura" class="soft-btn primary">Coloratura Tide</button>
+                <button type="button" id="sound-preset-rain" class="soft-btn">Glass Rain</button>
+                <button type="button" id="sound-mute-all" class="soft-btn">Mute</button>
+              </div>
+
+              <div class="sound-row">
+                <div class="sound-row-head">
+                  <span>Celesta Harmonics</span>
+                  <span id="sound-val-celesta" class="sound-desc">0%</span>
+                </div>
+                <span class="sound-desc">Sparse D-Lydian bell notes</span>
+                <input type="range" class="range-slider" min="0" max="100" value="0" data-sound-channel="celesta" aria-label="Celesta volume">
+              </div>
+
+              <div class="sound-row">
+                <div class="sound-row-head">
+                  <span>Nocturne Tide</span>
+                  <span id="sound-val-tide" class="sound-desc">0%</span>
+                </div>
+                <span class="sound-desc">Slow coastal swell in soft pink noise</span>
+                <input type="range" class="range-slider" min="0" max="100" value="0" data-sound-channel="tide" aria-label="Tide volume">
+              </div>
+
+              <div class="sound-row">
+                <div class="sound-row-head">
+                  <span>Rain on Glass</span>
+                  <span id="sound-val-rain" class="sound-desc">0%</span>
+                </div>
+                <span class="sound-desc">Light steady rainfall</span>
+                <input type="range" class="range-slider" min="0" max="100" value="0" data-sound-channel="rain" aria-label="Rain volume">
+              </div>
+
+              <div class="sound-row">
+                <div class="sound-row-head">
+                  <span>Analog Room Tone</span>
+                  <span id="sound-val-warmth" class="sound-desc">0%</span>
+                </div>
+                <span class="sound-desc">Low warm tape stillness</span>
+                <input type="range" class="range-slider" min="0" max="100" value="0" data-sound-channel="warmth" aria-label="Room warmth volume">
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 3: MARGIN SCRATCHPAD & DARLINGS VAULT -->
+          <div id="sanctuary-pane-vault" class="sanctuary-pane">
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Margin Scratchpad</h2>
+                <span class="section-numeral">Notes</span>
+              </div>
+              <p class="atelier-card-sub">Keep stray phrasing, names, and half-baked ideas next to your draft.</p>
+              <textarea id="scratchpad-textarea" class="scratchpad-area" placeholder="Jot rough notes here…"></textarea>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Darlings Vault</h2>
+                <span class="section-numeral">Sheltered</span>
+              </div>
+              <p class="atelier-card-sub">Cut a good line? Highlight it and click <strong>Vault</strong> so you can trim freely and restore it later.</p>
+              <div id="darlings-list"></div>
+            </section>
+          </div>
+
+          <!-- TAB 4: PAPER STOCK & COLOR HARMONY -->
+          <div id="sanctuary-pane-harmony" class="sanctuary-pane">
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Paper Stock &amp; Plate</h2>
+                <span class="section-numeral">Stationery</span>
+              </div>
+              <p class="atelier-card-sub">Choose how the writing sheet feels beneath your cursor.</p>
+              <div class="chip-row" style="margin-bottom:12px;">
+                <button type="button" class="filter-chip active" data-paper-finish="cotton">Cotton Rag</button>
+                <button type="button" class="filter-chip" data-paper-finish="ruled">Laid Ruled</button>
+                <button type="button" class="filter-chip" data-paper-finish="margin">Margin Ledger</button>
+                <button type="button" class="filter-chip" data-paper-finish="smooth">Smooth Press</button>
+              </div>
+              <button type="button" id="btn-toggle-plate-harmony" class="soft-btn">Hide Frontispiece Plate</button>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Color Harmony Audit</h2>
+                <span class="section-numeral">WCAG AAA</span>
+              </div>
+              <p id="harmony-theme-note" class="atelier-card-sub"></p>
+
+              <div class="harmony-swatches">
+                <div class="harmony-swatch">
+                  <div class="harmony-swatch-fill" style="background:#BDB3B1;"></div>
+                  <div class="harmony-swatch-meta"><strong>Blush Veil</strong><span>#BDB3B1</span></div>
+                </div>
+                <div class="harmony-swatch">
+                  <div class="harmony-swatch-fill" style="background:#2D2322;"></div>
+                  <div class="harmony-swatch-meta"><strong>Cocoa Noir</strong><span>#2D2322</span></div>
+                </div>
+                <div class="harmony-swatch">
+                  <div class="harmony-swatch-fill" style="background:#9E7B81;"></div>
+                  <div class="harmony-swatch-meta"><strong>Dusty Mauve</strong><span>#9E7B81</span></div>
+                </div>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-tile">
+                  <div id="harmony-contrast-ratio" class="telemetry-value">13.74 : 1</div>
+                  <div id="harmony-contrast-grade" class="telemetry-label">Veil Paper · WCAG AAA</div>
+                </div>
+                <div class="telemetry-tile">
+                  <div id="telemetry-measure" class="telemetry-value">64ch</div>
+                  <div class="telemetry-label">Line Measure</div>
+                </div>
+                <div class="telemetry-tile">
+                  <div id="telemetry-leading" class="telemetry-value">1.78</div>
+                  <div class="telemetry-label">Leading Ratio</div>
+                </div>
+                <div class="telemetry-tile">
+                  <div id="telemetry-manuscript-words" class="telemetry-value">0</div>
+                  <div class="telemetry-label">Manuscript Words</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Session Target</h2>
+                <span class="section-numeral"><span id="telemetry-chars">0</span> chars</span>
+              </div>
+              <p class="atelier-card-sub">Quiet chapter word target with no streak pressure.</p>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="session-goal-input" style="font-size:12px;color:var(--ink-secondary);">Target words:</label>
+                <input type="number" id="session-goal-input" class="find-input" min="50" step="50" value="750" style="max-width:110px;">
+              </div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ====================================================================
+         QUIET FOOTER TELEMETRY BAR
+         ==================================================================== -->
+    <footer class="status-footer" role="contentinfo">
+      <div class="footer-group">
+        <span id="footer-word-count">0 words</span>
+        <span class="hide-mobile" id="footer-read-time">~1 min read</span>
+        <span class="hide-mobile" id="footer-total-words">0 manuscript</span>
+      </div>
+      <div class="footer-group">
+        <span class="hide-mobile">
+          <span id="footer-goal-text">0% of 750</span>
+          <span class="goal-track"><span id="footer-goal-fill" class="goal-fill" style="width:0%"></span></span>
+        </span>
+        <span class="save-indicator">
+          <span id="save-status-text">Saved locally</span>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING OVERLAYS: BUBBLE TOOLBAR, SLASH MENU, POPOVERS
+       ====================================================================== -->
+  <div id="bubble-toolbar" class="bubble-toolbar" role="toolbar" aria-label="Selection formatting">
+    <button type="button" class="bubble-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+    <button type="button" class="bubble-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+    <button type="button" class="bubble-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+    <button type="button" class="bubble-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <button type="button" class="bubble-btn" data-cmd="smallCaps" title="Small Caps">Sc</button>
+    <span class="bubble-sep"></span>
+    <button type="button" class="bubble-btn" data-cmd="highlight" data-val="rgba(158, 123, 129, 0.32)" title="Mauve Highlight">Mauve</button>
+    <button type="button" class="bubble-btn" data-cmd="inlineCode" title="Monospace">&lt;/&gt;</button>
+    <button type="button" class="bubble-btn" data-cmd="link" title="Link">Link</button>
+    <span class="bubble-sep"></span>
+    <button type="button" class="bubble-btn" data-cmd="saveDarling" title="Save selected line to Darlings Vault">Vault</button>
+  </div>
+
+  <div id="slash-menu" class="slash-menu" role="menu" aria-label="Insert block menu"></div>
+
+  <!-- Ink Color Popover -->
+  <div id="popover-ink-color" class="dropdown-panel" role="dialog" aria-label="Ink colors">
+    <div class="dropdown-label">Stationery Inks</div>
+    <div class="swatch-grid">
+      <button type="button" class="swatch-chip" data-ink-swatch="#2D2322" style="background:#2D2322;" title="Cocoa Noir"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#5D4C4E" style="background:#5D4C4E;" title="Warm Espresso"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#735057" style="background:#735057;" title="Deep Mauve"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#9E7B81" style="background:#9E7B81;" title="Dusty Mauve"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#4E6155" style="background:#4E6155;" title="Moss Ink"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#3E5466" style="background:#3E5466;" title="Harbor Slate"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#8B5A3C" style="background:#8B5A3C;" title="Sepia Ochre"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#ECE5E3" style="background:#ECE5E3;" title="Nocturne Ivory"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#BDB3B1" style="background:#BDB3B1;" title="Blush Veil"></button>
+      <button type="button" class="swatch-chip" data-ink-swatch="#C7A3AA" style="background:#C7A3AA;" title="Pale Mauve"></button>
+    </div>
+  </div>
+
+  <!-- Highlight Wash Popover -->
+  <div id="popover-highlight" class="dropdown-panel" role="dialog" aria-label="Highlight washes">
+    <div class="dropdown-label">Watercolor Washes</div>
+    <div class="swatch-grid">
+      <button type="button" class="swatch-chip" data-hl-swatch="rgba(158, 123, 129, 0.30)" style="background:rgba(158, 123, 129, 0.48);" title="Dusty Mauve Wash"></button>
+      <button type="button" class="swatch-chip" data-hl-swatch="rgba(189, 179, 177, 0.48)" style="background:#BDB3B1;" title="Blush Veil Wash"></button>
+      <button type="button" class="swatch-chip" data-hl-swatch="rgba(212, 174, 132, 0.36)" style="background:rgba(212, 174, 132, 0.58);" title="Warm Parchment Amber"></button>
+      <button type="button" class="swatch-chip" data-hl-swatch="rgba(145, 168, 152, 0.32)" style="background:rgba(145, 168, 152, 0.55);" title="Sea Glass Sage"></button>
+      <button type="button" class="swatch-chip" data-hl-swatch="transparent" style="background:transparent;font-size:11px;display:grid;place-items:center;" title="Clear Highlight">✕</button>
+    </div>
+  </div>
+
+  <!-- Literary Glyphs Popover -->
+  <div id="popover-glyphs" class="dropdown-panel" role="dialog" aria-label="Insert typographic glyphs">
+    <div class="dropdown-label">Typesetter Glyphs</div>
+    <div class="glyph-grid">
+      <button type="button" class="glyph-btn" data-glyph="—" title="Em Dash">—</button>
+      <button type="button" class="glyph-btn" data-glyph="–" title="En Dash">–</button>
+      <button type="button" class="glyph-btn" data-glyph="…" title="Ellipsis">…</button>
+      <button type="button" class="glyph-btn" data-glyph="« " title="Left Guillemet">«</button>
+      <button type="button" class="glyph-btn" data-glyph=" »" title="Right Guillemet">»</button>
+      <button type="button" class="glyph-btn" data-glyph="❦" title="Aldus Leaf">❦</button>
+      <button type="button" class="glyph-btn" data-glyph="✦" title="Four-Pointed Star">✦</button>
+      <button type="button" class="glyph-btn" data-glyph="§" title="Section Sign">§</button>
+      <button type="button" class="glyph-btn" data-glyph="¶" title="Pilcrow">¶</button>
+      <button type="button" class="glyph-btn" data-glyph="※" title="Reference Mark">※</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: TYPE FOUNDRY & DOWNLOADABLE FONT STUDIO
+       ====================================================================== -->
+  <div id="font-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="font-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="font-modal-title" class="modal-title">Type Foundry &amp; Specimen Book</h2>
+          <p class="modal-sub">42 open-licensed book serifs, readability sans, typewriter monospaces, scripts &amp; display faces — download as ZIP or CSS, or load your own local fonts.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close Type Foundry">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="font-controls-bar">
+          <input type="search" id="font-search-input" class="font-search" placeholder="Search typefaces (Vollkorn, Baskervville, Courier, Lexend, Caveat)…">
+          <div class="font-target-switch">
+            <button type="button" class="font-target-btn active" data-font-target="body">Body Prose</button>
+            <button type="button" class="font-target-btn" data-font-target="heading">Headings</button>
+          </div>
+        </div>
+
+        <div class="chip-row" style="margin-bottom:12px;">
+          <button type="button" class="filter-chip active" data-font-cat="all">All (42)</button>
+          <button type="button" class="filter-chip" data-font-cat="serif">Book Serif</button>
+          <button type="button" class="filter-chip" data-font-cat="sans">Readability &amp; Humanist Sans</button>
+          <button type="button" class="filter-chip" data-font-cat="mono">Typewriter &amp; Mono</button>
+          <button type="button" class="filter-chip" data-font-cat="script">Handwritten &amp; Letters</button>
+          <button type="button" class="filter-chip" data-font-cat="display">Display &amp; Folklore</button>
+        </div>
+
+        <input type="text" id="font-specimen-input" class="font-specimen-input" value="Morning arrived with the hushed blush of crushed petals against wet slate." aria-label="Live specimen preview sentence">
+
+        <div class="dropdown-label" style="margin-bottom:8px;">Print Pairings</div>
+        <div id="font-pairings-strip" class="pairings-strip"></div>
+
+        <div class="dropdown-label" style="margin-bottom:8px;">Specimens</div>
+        <div id="font-studio-grid" class="font-grid"></div>
+
+        <div class="upload-font-zone">
+          <div>
+            <strong style="font-size:13px;">Load a Local Font File</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted);">Import any <code>.ttf</code>, <code>.otf</code>, <code>.woff</code>, or <code>.woff2</code> typeface straight onto your writing sheet.</div>
+          </div>
+          <label class="soft-btn primary" style="cursor:pointer;">
+            <span>Import Font…</span>
+            <input type="file" id="local-font-upload" accept=".ttf,.otf,.woff,.woff2" class="sr-only">
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span style="font-size:12px;color:var(--ink-muted);">Every typeface is free, open-licensed &amp; downloadable for offline print or e-book layout.</span>
+        <button type="button" class="soft-btn primary" data-close-modal>Back to Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: EXPORT & IMPORT MANUSCRIPT
+       ====================================================================== -->
+  <div id="export-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div>
+          <h2 id="export-modal-title" class="modal-title">Export &amp; Archive</h2>
+          <p class="modal-sub">Take your manuscript anywhere — typeset or plain portable text.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close Export Modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-grid">
+          <button type="button" id="exp-html" class="export-tile">
+            <strong>Typeset HTML Book</strong>
+            <span>Self-contained edition with your fonts and palette.</span>
+          </button>
+          <button type="button" id="exp-md" class="export-tile">
+            <strong>Markdown (.md)</strong>
+            <span>Clean portable prose for Git, Obsidian, or static sites.</span>
+          </button>
+          <button type="button" id="exp-doc" class="export-tile">
+            <strong>Word Document (.doc)</strong>
+            <span>Standard format for editors, agents, Word, or Docs.</span>
+          </button>
+          <button type="button" id="exp-txt" class="export-tile">
+            <strong>Plain Text (.txt)</strong>
+            <span>Archival draft without formatting markup.</span>
+          </button>
+          <button type="button" id="exp-print" class="export-tile">
+            <strong>Print / Save PDF</strong>
+            <span>Clean 1-inch margin book typesetting print layout.</span>
+          </button>
+          <button type="button" id="exp-json" class="export-tile">
+            <strong>Full Archive (.json)</strong>
+            <span>Saves chapters, Story Canvas cards, threads &amp; vault.</span>
+          </button>
+        </div>
+
+        <div class="upload-font-zone" style="margin-top:0;">
+          <div>
+            <strong style="font-size:13px;">Import Existing Draft</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted);">Bring in a <code>.md</code>, <code>.txt</code>, or Coloratura <code>.json</code> archive.</div>
+          </div>
+          <label class="soft-btn" style="cursor:pointer;">
+            <span>Choose File…</span>
+            <input type="file" id="import-file-input" accept=".md,.txt,.json" class="sr-only">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: SNAPSHOTS / DRAFT HISTORY
+       ====================================================================== -->
+  <div id="snapshots-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="snapshots-modal-title">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div>
+          <h2 id="snapshots-modal-title" class="modal-title">Draft Snapshots</h2>
+          <p class="modal-sub">Save a checkpoint before rewriting a scene, or tug the silk bookmark on the page.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close Snapshots">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="find-row" style="margin-bottom:16px;">
+          <input type="text" id="snapshot-label-input" class="find-input" placeholder="Checkpoint label (e.g. Before ending rewrite)…">
+          <button type="button" id="btn-create-snapshot" class="soft-btn primary">Save Snapshot</button>
+        </div>
+        <div id="snapshots-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Rack -->
+  <div id="toast-rack" class="toast-rack" aria-live="polite"></div>
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+/* ==========================================================================
+   COLORATURA — Modals (Type Foundry, Export, Snapshots) & Print Layout
+   Zero glassmorphism backdrop blur. Solid archival linen press frames.
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(30, 23, 22, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  background: var(--bg-elevated);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-card.compact {
+  max-width: 580px;
+}
+
+.modal-head {
+  padding: 18px 22px 15px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-panel);
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.modal-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 4px 0 0;
+}
+
+.modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-foot {
+  padding: 12px 22px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-panel);
+}
+
+/* --- TYPE FOUNDRY STUDIO --- */
+.font-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.font-search {
+  flex: 1;
+  min-width: 200px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 13px;
+}
+
+.font-target-switch {
+  display: inline-flex;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+}
+
+.font-target-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.font-target-btn.active {
+  background: var(--ink-primary);
+  color: var(--bg-sheet);
+}
+
+.font-specimen-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+  color: var(--ink-primary);
+}
+
+.pairings-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pairing-card {
+  padding: 10px 12px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-press), border-color var(--dur-fast) ease;
+}
+
+.pairing-card:hover {
+  border-color: var(--ink-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-press);
+}
+
+.pairing-card strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.pairing-card span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 10px;
+}
+
+.font-card {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-subtle);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.font-card:hover {
+  border-color: var(--ink-primary);
+  box-shadow: var(--shadow-press);
+}
+
+.font-card.is-active {
+  border: 1.5px solid var(--accent-strong);
+  box-shadow: var(--shadow-press);
+}
+
+.font-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted var(--border-hairline);
+}
+
+.font-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.font-card-cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.font-card-preview {
+  font-size: 19px;
+  line-height: 1.44;
+  color: var(--ink-primary);
+  min-height: 54px;
+  overflow: hidden;
+}
+
+.font-card-note {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.font-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.font-dl-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border: 1px solid var(--border-hairline);
+}
+
+.font-dl-link:hover {
+  background: var(--ink-primary);
+  color: var(--bg-sheet);
+  border-color: var(--ink-primary);
+}
+
+.upload-font-zone {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --- EXPORT & SNAPSHOTS --- */
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.export-tile {
+  padding: 14px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform var(--dur-fast) var(--ease-press), border-color var(--dur-fast) ease;
+}
+
+.export-tile:hover {
+  border-color: var(--ink-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-press);
+}
+
+.export-tile strong {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.export-tile span {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.snapshot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.snapshot-meta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.snapshot-meta span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   PRINT / BOOK-TYPESET PDF STYLESHEET
+   ========================================================================== */
+@media print {
+  @page { margin: 1in; }
+  html, body, .app-shell, .workspace-body, .center-stage, .view-panel, .editor-scroll-viewport {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1f1918 !important;
+  }
+  .top-header, .format-ribbon, .binder-drawer, .sanctuary-drawer, .status-footer,
+  .bubble-toolbar, .slash-menu, .find-bar, .inkflow-banner, .ghost-prompt-bar,
+  .slash-hint, .zen-exit-pill, .modal-backdrop, .toast-rack, .silk-bookmark-btn,
+  .sheet-crop, .frontispiece-toggle {
+    display: none !important;
+  }
+  .writing-sheet {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .editor-surface {
+    color: #1f1918 !important;
+    font-size: 12pt !important;
+    line-height: 1.65 !important;
+  }
+}

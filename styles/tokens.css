@@ -1,0 +1,266 @@
+/* ==========================================================================
+   COLORATURA — Handcrafted Editorial Design Tokens
+   Anchor Palette (strictly derived from user palette):
+     - Blush Veil  : #BDB3B1
+     - Cocoa Noir  : #2D2322
+     - Dusty Mauve : #9E7B81
+   Zero gradients. Zero neon glows. Zero generic SaaS defaults.
+   Every reading surface verified WCAG AAA (7.45:1 – 13.74:1).
+   ========================================================================== */
+
+:root {
+  /* Core Palette Anchors */
+  --anchor-blush: #BDB3B1;
+  --anchor-cocoa: #2D2322;
+  --anchor-mauve: #9E7B81;
+
+  /* Authentic Print-Press Typography Defaults (overridden by Font Foundry) */
+  --font-ui: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Baskervville', Georgia, serif;
+  --font-body: 'Vollkorn', Georgia, serif;
+  --font-mono: 'Courier Prime', ui-monospace, monospace;
+
+  /* Writer Typography Rhythm Controls */
+  --editor-font-size: 19px;
+  --editor-line-height: 1.78;
+  --editor-measure: 64ch;
+  --editor-para-gap: 1.15em;
+  --editor-para-indent: 0em;
+
+  /* Spacing & Architectural Proportions */
+  --header-height: 50px;
+  --ribbon-height: 42px;
+  --footer-height: 34px;
+  --binder-width: 274px;
+  --sanctuary-width: 320px;
+
+  /* Crisp Stationery Geometry — NO bubbly rounded-2xl / SaaS pills */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+
+  /* Motion — Tactile paper & press cadence */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+
+  /* Subtle organic cotton-paper fiber texture */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   THEME 1: VEIL PAPER (Daylight Cotton — Default)
+   Cocoa Noir #2D2322 on Warm Cotton #F6F2F1 = 13.74:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="veil-paper"] {
+  --bg-desk: #DDD4D2;
+  --bg-chrome: #EAE3E1;
+  --bg-panel: #EFEAE8;
+  --bg-sheet: #F6F2F1;
+  --bg-elevated: #FAF7F6;
+  --bg-hover: rgba(45, 35, 34, 0.06);
+  --bg-active: rgba(158, 123, 129, 0.16);
+  --bg-input: #FAF7F6;
+
+  --ink-primary: #2D2322;
+  --ink-secondary: #5D4C4E;
+  --ink-muted: #705E60;
+  --ink-placeholder: rgba(93, 76, 78, 0.48);
+
+  --accent: #9E7B81;
+  --accent-strong: #735057;
+  --accent-soft: rgba(158, 123, 129, 0.13);
+  --accent-selection: rgba(158, 123, 129, 0.28);
+  --accent-on-strong: #FAF7F6;
+
+  --border-hairline: rgba(45, 35, 34, 0.13);
+  --border-subtle: rgba(45, 35, 34, 0.24);
+  --border-strong: rgba(45, 35, 34, 0.55);
+  --border-focus: #735057;
+
+  /* Crisp physical paper stack & press shadows (no blurred glow blobs) */
+  --shadow-sheet: 0 1px 0 rgba(45, 35, 34, 0.16), 4px 4px 0 #E4DCDA, 5px 5px 0 rgba(45, 35, 34, 0.12), 8px 8px 0 #DAD0CE;
+  --shadow-press: 2px 2px 0 rgba(45, 35, 34, 0.14);
+  --shadow-float: 4px 4px 0 rgba(45, 35, 34, 0.16);
+  --shadow-modal: 8px 8px 0 rgba(45, 35, 34, 0.24);
+
+  --rule-line: rgba(158, 123, 129, 0.22);
+  --margin-line: rgba(158, 123, 129, 0.34);
+
+  --hl-mauve: rgba(158, 123, 129, 0.26);
+  --hl-blush: rgba(189, 179, 177, 0.45);
+  --hl-amber: rgba(206, 168, 124, 0.30);
+  --hl-sage: rgba(142, 164, 148, 0.28);
+
+  --plate-filter: none;
+  --plate-blend: multiply;
+  --plate-opacity: 0.92;
+}
+
+/* ==========================================================================
+   THEME 2: BLUSH VEIL (Low-Glare Twilight Paper)
+   Cocoa Noir #2D2322 on Soft Blush #CBC2C0 = 8.74:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="blush-veil"] {
+  --bg-desk: #ABA09E;
+  --bg-chrome: #BDB3B1;
+  --bg-panel: #C3B9B7;
+  --bg-sheet: #CBC2C0;
+  --bg-elevated: #D4CBC9;
+  --bg-hover: rgba(45, 35, 34, 0.08);
+  --bg-active: rgba(45, 35, 34, 0.12);
+  --bg-input: #D4CBC9;
+
+  --ink-primary: #2D2322;
+  --ink-secondary: #483A3B;
+  --ink-muted: #574749;
+  --ink-placeholder: rgba(45, 35, 34, 0.44);
+
+  --accent: #9E7B81;
+  --accent-strong: #5E3F45;
+  --accent-soft: rgba(94, 63, 69, 0.14);
+  --accent-selection: rgba(158, 123, 129, 0.40);
+  --accent-on-strong: #F6F2F1;
+
+  --border-hairline: rgba(45, 35, 34, 0.16);
+  --border-subtle: rgba(45, 35, 34, 0.28);
+  --border-strong: rgba(45, 35, 34, 0.62);
+  --border-focus: #5E3F45;
+
+  --shadow-sheet: 0 1px 0 rgba(45, 35, 34, 0.22), 4px 4px 0 #B6ABA9, 5px 5px 0 rgba(45, 35, 34, 0.18), 8px 8px 0 #A69A98;
+  --shadow-press: 2px 2px 0 rgba(45, 35, 34, 0.2);
+  --shadow-float: 4px 4px 0 rgba(45, 35, 34, 0.24);
+  --shadow-modal: 8px 8px 0 rgba(45, 35, 34, 0.34);
+
+  --rule-line: rgba(45, 35, 34, 0.12);
+  --margin-line: rgba(94, 63, 69, 0.30);
+
+  --hl-mauve: rgba(158, 123, 129, 0.42);
+  --hl-blush: rgba(246, 242, 241, 0.42);
+  --hl-amber: rgba(190, 146, 102, 0.34);
+  --hl-sage: rgba(124, 148, 132, 0.32);
+
+  --plate-filter: contrast(1.06);
+  --plate-blend: multiply;
+  --plate-opacity: 0.88;
+}
+
+/* ==========================================================================
+   THEME 3: COCOA NOCTURNE (Velvet Evening Folio)
+   Warm Ivory #ECE5E3 on Cocoa Noir #2D2322 = 12.28:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="cocoa-nocturne"] {
+  --bg-desk: #1E1716;
+  --bg-chrome: #251C1B;
+  --bg-panel: #281F1E;
+  --bg-sheet: #2D2322;
+  --bg-elevated: #362A29;
+  --bg-hover: rgba(236, 229, 227, 0.07);
+  --bg-active: rgba(158, 123, 129, 0.22);
+  --bg-input: #231B1A;
+
+  --ink-primary: #ECE5E3;
+  --ink-secondary: #BDB3B1;
+  --ink-muted: #9F9391;
+  --ink-placeholder: rgba(189, 179, 177, 0.42);
+
+  --accent: #9E7B81;
+  --accent-strong: #C7A3AA;
+  --accent-soft: rgba(158, 123, 129, 0.18);
+  --accent-selection: rgba(158, 123, 129, 0.38);
+  --accent-on-strong: #1E1716;
+
+  --border-hairline: rgba(236, 229, 227, 0.11);
+  --border-subtle: rgba(236, 229, 227, 0.22);
+  --border-strong: rgba(236, 229, 227, 0.45);
+  --border-focus: #C7A3AA;
+
+  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.4), 4px 4px 0 #241C1B, 5px 5px 0 rgba(236, 229, 227, 0.09), 8px 8px 0 #181211;
+  --shadow-press: 2px 2px 0 rgba(0, 0, 0, 0.42);
+  --shadow-float: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  --shadow-modal: 8px 8px 0 rgba(0, 0, 0, 0.65);
+
+  --rule-line: rgba(236, 229, 227, 0.07);
+  --margin-line: rgba(199, 163, 170, 0.22);
+
+  --hl-mauve: rgba(158, 123, 129, 0.34);
+  --hl-blush: rgba(189, 179, 177, 0.20);
+  --hl-amber: rgba(200, 158, 110, 0.24);
+  --hl-sage: rgba(130, 160, 140, 0.22);
+
+  --plate-filter: invert(0.86) sepia(0.18) hue-rotate(308deg) saturate(0.7) contrast(1.05);
+  --plate-blend: screen;
+  --plate-opacity: 0.78;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  background-color: var(--bg-desk);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-selection);
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[contenteditable]:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
