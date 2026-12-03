@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import { store, countWords, stripHtml } from './state.js';
+import { EDITIONS, getEditionByTheme } from './editions.js';
 import {
   FONT_CATALOG,
   CURATED_PAIRINGS,
@@ -91,6 +92,12 @@ function applyTypography() {
   if (measureSel) measureSel.value = String(t.measure);
 
   if (sanctuaryCtrl) sanctuaryCtrl.updateTelemetry();
+  if (editorCtrl) {
+    editorCtrl.autoResizeTitle();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => editorCtrl.autoResizeTitle());
+    }
+  }
 }
 
 /* --- MANUSCRIPT BINDER RENDERING --- */
@@ -229,6 +236,55 @@ function applyLayoutDrawers() {
   document.getElementById('btn-book-indent').classList.toggle('active', store.state.bookIndent);
 }
 
+/* --- CURATED PALETTE + FONT EDITIONS --- */
+function applyEdition(edition) {
+  store.state.theme = edition.theme;
+  store.state.typography.headingFont = edition.headingFont;
+  store.state.typography.bodyFont = edition.bodyFont;
+  applyTheme(edition.theme);
+  applyTypography();
+  renderSidebarEditions();
+  if (document.getElementById('font-modal-backdrop').classList.contains('open')) {
+    renderFontStudio();
+  }
+  store.emit('edition-update');
+  showToast(`Applied “${edition.name}” (${edition.headingFont} + ${edition.bodyFont})`);
+}
+
+function isEditionActive(ed) {
+  return (
+    store.state.theme === ed.theme &&
+    store.state.typography.headingFont === ed.headingFont &&
+    store.state.typography.bodyFont === ed.bodyFont
+  );
+}
+
+function renderSidebarEditions() {
+  const wrap = document.getElementById('sidebar-editions-list');
+  if (!wrap) return;
+  wrap.innerHTML = EDITIONS.map(
+    (ed) => `
+    <button type="button" class="sidebar-edition-btn ${isEditionActive(ed) ? 'active' : ''}" data-edition-id="${ed.id}">
+      <div class="sidebar-edition-info">
+        <strong>${ed.name}</strong>
+        <span>${ed.headingFont} + ${ed.bodyFont} · ${ed.grade}</span>
+      </div>
+      <div class="sidebar-edition-swatches" aria-hidden="true">
+        <i style="background:${ed.previewBg};"></i>
+        <i style="background:${ed.previewAccent};"></i>
+        <i style="background:${ed.previewInk};"></i>
+      </div>
+    </button>`
+  ).join('');
+
+  wrap.querySelectorAll('[data-edition-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ed = EDITIONS.find((e) => e.id === btn.dataset.editionId);
+      if (ed) applyEdition(ed);
+    });
+  });
+}
+
 /* --- FONT FOUNDRY STUDIO MODAL --- */
 function openFontModal() {
   document.getElementById('font-modal-backdrop').classList.add('open');
@@ -236,6 +292,35 @@ function openFontModal() {
 }
 
 function renderFontStudio() {
+  const editionsWrap = document.getElementById('modal-editions-grid');
+  if (editionsWrap) {
+    editionsWrap.innerHTML = EDITIONS.map((ed) => {
+      ensureFontLoaded(ed.headingFont);
+      ensureFontLoaded(ed.bodyFont);
+      const swBars = ed.swatches.map((s) => `<span style="background:${s.hex};" title="${s.name} (${s.hex})"></span>`).join('');
+      return `
+        <button type="button" class="edition-card ${isEditionActive(ed) ? 'is-active' : ''}" data-modal-edition="${ed.id}" style="background:${ed.previewBg};color:${ed.previewInk};border-color:${ed.previewBorder};">
+          <div class="edition-card-top">
+            <span class="edition-swatch-bar">${swBars}</span>
+            <span class="edition-contrast-tag">${ed.contrast}</span>
+          </div>
+          <div class="edition-specimen-title" style="font-family:'${ed.headingFont}', Georgia, serif;color:${ed.previewInk};">${ed.name}</div>
+          <div class="edition-specimen-sample" style="font-family:'${ed.bodyFont}', Georgia, serif;">${ed.bestFor}</div>
+          <div class="edition-meta-line">
+            <span>${ed.headingFont} + ${ed.bodyFont}</span>
+            <span style="color:${ed.previewAccent};font-weight:700;">${isEditionActive(ed) ? 'Active' : ed.grade}</span>
+          </div>
+        </button>`;
+    }).join('');
+
+    editionsWrap.querySelectorAll('[data-modal-edition]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ed = EDITIONS.find((e) => e.id === btn.dataset.modalEdition);
+        if (ed) applyEdition(ed);
+      });
+    });
+  }
+
   const pairingsWrap = document.getElementById('font-pairings-strip');
   pairingsWrap.innerHTML = CURATED_PAIRINGS.map(
     (p, idx) => `
@@ -438,6 +523,7 @@ function boot() {
     store.state.sanctuaryOpen = false;
   }
   renderBinder();
+  renderSidebarEditions();
   applyLayoutDrawers();
   switchView(store.state.activeView || 'editor');
 
@@ -520,13 +606,9 @@ function boot() {
   document.querySelectorAll('[data-set-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
       applyTheme(btn.dataset.setTheme);
-      const names = {
-        'raw-cream': 'Raw Cream (10.37:1 AAA)',
-        'warm-oat': 'Warm Oat (7.05:1 AAA)',
-        'slate-mist': 'Slate Mist (6.10:1 AA+)',
-        'deep-umber': 'Deep Umber (10.16:1 AAA)'
-      };
-      showToast(`Paper shifted to ${names[btn.dataset.setTheme]}`);
+      renderSidebarEditions();
+      const ed = getEditionByTheme(btn.dataset.setTheme);
+      showToast(`Paper shifted to ${ed.name} (${ed.contrast} ${ed.grade})`);
     });
   });
 

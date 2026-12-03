@@ -552,15 +552,28 @@
           <div id="sanctuary-pane-harmony" class="sanctuary-pane">
             <section class="notebook-section">
               <div class="section-folio-head">
-                <h2 class="atelier-card-title">Paper Stock &amp; Plate</h2>
-                <span class="section-numeral">Stationery</span>
+                <h2 class="atelier-card-title">Curated Editions</h2>
+                <span class="section-numeral">Palette + Type</span>
               </div>
-              <p class="atelier-card-sub">Switch paper color theme and surface grain.</p>
+              <p class="atelier-card-sub">One-click palette &amp; font combinations calibrated for long-form reading. Mix freely anytime.</p>
+              <div id="sidebar-editions-list" class="sidebar-editions-list"></div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Paper Stock &amp; Plate</h2>
+                <span class="section-numeral">Mix Independently</span>
+              </div>
+              <p class="atelier-card-sub">Change paper palette or surface finish without changing your current fonts.</p>
               <div class="chip-row" style="margin-bottom:10px;">
                 <button type="button" class="filter-chip active" data-set-theme="raw-cream">Raw Cream</button>
                 <button type="button" class="filter-chip" data-set-theme="warm-oat">Warm Oat</button>
                 <button type="button" class="filter-chip" data-set-theme="slate-mist">Slate Mist</button>
                 <button type="button" class="filter-chip" data-set-theme="deep-umber">Deep Umber</button>
+                <button type="button" class="filter-chip" data-set-theme="kyoto-washi">Kyoto Washi</button>
+                <button type="button" class="filter-chip" data-set-theme="blush-veil">Blush Veil</button>
+                <button type="button" class="filter-chip" data-set-theme="oxford-folio">Oxford Folio</button>
+                <button type="button" class="filter-chip" data-set-theme="midnight-scriptorium">Midnight</button>
               </div>
               <div class="chip-row" style="margin-bottom:12px;">
                 <button type="button" class="filter-chip active" data-paper-finish="cotton">Cotton Rag</button>
@@ -574,28 +587,11 @@
             <section class="notebook-section">
               <div class="section-folio-head">
                 <h2 class="atelier-card-title">Color Harmony Audit</h2>
-                <span class="section-numeral">WCAG AAA</span>
+                <span class="section-numeral">WCAG Verified</span>
               </div>
               <p id="harmony-theme-note" class="atelier-card-sub"></p>
 
-              <div class="harmony-swatches">
-                <div class="harmony-swatch">
-                  <div class="harmony-swatch-fill" style="background:#858DA0;"></div>
-                  <div class="harmony-swatch-meta"><strong>Slate Mist</strong><span>#858DA0</span></div>
-                </div>
-                <div class="harmony-swatch">
-                  <div class="harmony-swatch-fill" style="background:#B3A696;"></div>
-                  <div class="harmony-swatch-meta"><strong>Warm Oat</strong><span>#B3A696</span></div>
-                </div>
-                <div class="harmony-swatch">
-                  <div class="harmony-swatch-fill" style="background:#D9D1C4;"></div>
-                  <div class="harmony-swatch-meta"><strong>Raw Cream</strong><span>#D9D1C4</span></div>
-                </div>
-                <div class="harmony-swatch">
-                  <div class="harmony-swatch-fill" style="background:#53403C;"></div>
-                  <div class="harmony-swatch-meta"><strong>Deep Umber</strong><span>#53403C</span></div>
-                </div>
-              </div>
+              <div id="harmony-swatches-grid" class="harmony-swatches"></div>
 
               <div class="telemetry-grid">
                 <div class="telemetry-tile">
@@ -752,7 +748,10 @@
 
         <input type="text" id="font-specimen-input" class="font-specimen-input" value="Morning arrived with the hushed blush of crushed petals against wet slate." aria-label="Live specimen preview sentence">
 
-        <div class="dropdown-label" style="margin-bottom:8px;">Print Pairings</div>
+        <div class="dropdown-label" style="margin-bottom:8px;">Curated Palette &amp; Font Editions (1-Click Complete Aesthetic)</div>
+        <div id="modal-editions-grid" class="editions-grid"></div>
+
+        <div class="dropdown-label" style="margin-bottom:8px;">Typography-Only Print Pairings</div>
         <div id="font-pairings-strip" class="pairings-strip"></div>
 
         <div class="dropdown-label" style="margin-bottom:8px;">Specimens</div>

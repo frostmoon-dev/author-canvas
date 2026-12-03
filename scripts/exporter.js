@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import { store, stripHtml } from './state.js';
+import { getEditionByTheme } from './editions.js';
 
 function triggerDownload(filename, content, mimeType) {
   const blob = new Blob([content], { type: mimeType });
@@ -70,6 +71,7 @@ function htmlToMarkdown(html) {
 export function exportAsHtml() {
   const ms = store.getActiveManuscript();
   const { headingFont, bodyFont } = store.state.typography;
+  const ed = getEditionByTheme(store.state.theme);
   const hEnc = headingFont.replace(/ /g, '+');
   const bEnc = bodyFont.replace(/ /g, '+');
 
@@ -92,16 +94,16 @@ export function exportAsHtml() {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=${hEnc}:ital,wght@0,400;0,600;1,400&family=${bEnc}:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body { background: #EAE4DA; color: #3A2C29; font-family: '${bodyFont}', Georgia, serif; font-size: 19px; line-height: 1.78; margin: 0; padding: 64px 24px; }
+    body { background: ${ed.previewBg}; color: ${ed.previewInk}; font-family: '${bodyFont}', Georgia, serif; font-size: 19px; line-height: 1.78; margin: 0; padding: 64px 24px; }
     main { max-width: 64ch; margin: 0 auto; }
     h1, h2, h3 { font-family: '${headingFont}', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
-    .subtitle { font-style: italic; color: #53403C; margin-top: -8px; margin-bottom: 32px; }
-    blockquote { border-top: 1px solid #B3A696; border-bottom: 1px solid #B3A696; margin: 1.5em 1em; padding: 14px 8px; font-style: italic; color: #53403C; }
-    .block-epigraph { text-align: right; font-style: italic; color: #53403C; border-bottom: 1px solid #B3A696; padding-bottom: 10px; margin-bottom: 2em; }
+    .subtitle { font-style: italic; opacity: 0.78; margin-top: -8px; margin-bottom: 32px; }
+    blockquote { border-top: 1px solid ${ed.previewBorder}; border-bottom: 1px solid ${ed.previewBorder}; margin: 1.5em 1em; padding: 14px 8px; font-style: italic; opacity: 0.86; }
+    .block-epigraph { text-align: right; font-style: italic; opacity: 0.84; border-bottom: 1px solid ${ed.previewBorder}; padding-bottom: 10px; margin-bottom: 2em; }
     .block-verse { margin-left: 1.8em; white-space: pre-wrap; font-style: italic; }
-    .scene-break { text-align: center; letter-spacing: 0.6em; color: #465368; margin: 2em 0; }
-    .drop-cap::first-letter { font-family: '${headingFont}', Georgia, serif; float: left; font-size: 3.6em; line-height: 0.82; padding: 4px 10px 0 0; color: #465368; }
-    .chapter-rule { border: none; border-top: 1px solid #B3A696; width: 35%; margin: 4em auto; }
+    .scene-break { text-align: center; letter-spacing: 0.6em; color: ${ed.previewAccent}; margin: 2em 0; }
+    .drop-cap::first-letter { font-family: '${headingFont}', Georgia, serif; float: left; font-size: 3.6em; line-height: 0.82; padding: 4px 10px 0 0; color: ${ed.previewAccent}; }
+    .chapter-rule { border: none; border-top: 1px solid ${ed.previewBorder}; width: 35%; margin: 4em auto; }
   </style>
 </head>
 <body>

@@ -158,6 +158,85 @@
   color: var(--ink-primary);
 }
 
+/* Curated Palette + Font Editions (Live Book-Cover Specimen Cards) */
+.editions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.edition-card {
+  border: 1px solid var(--border-subtle);
+  padding: 12px 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform var(--dur-fast) var(--ease-press), box-shadow var(--dur-fast) ease;
+  position: relative;
+}
+
+.edition-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-press);
+}
+
+.edition-card.is-active {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.edition-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.edition-swatch-bar {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.edition-swatch-bar span {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  display: inline-block;
+}
+
+.edition-contrast-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.78;
+}
+
+.edition-specimen-title {
+  font-size: 18px;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.edition-specimen-sample {
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.edition-meta-line {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 18%, transparent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.78;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .pairings-strip {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));

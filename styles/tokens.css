@@ -247,6 +247,198 @@
   --plate-opacity: 0.78;
 }
 
+/* ==========================================================================
+   THEME 5: KYOTO WASHI & MOSS
+   Sumi Charcoal #252A26 on Warm Washi #F3EFE6 = 12.73:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="kyoto-washi"] {
+  --bg-desk: #D9D3C4;
+  --bg-chrome: #E5E0D3;
+  --bg-panel: #ECE7DC;
+  --bg-sheet: #F3EFE6;
+  --bg-elevated: #F8F5EE;
+  --bg-hover: rgba(37, 42, 38, 0.06);
+  --bg-active: rgba(63, 89, 73, 0.14);
+  --bg-input: #F8F5EE;
+
+  --ink-primary: #252A26;
+  --ink-secondary: #434C45;
+  --ink-muted: #5F6861;
+  --ink-placeholder: rgba(67, 76, 69, 0.45);
+
+  --accent: #6D8576;
+  --accent-strong: #3F5949;
+  --accent-soft: rgba(63, 89, 73, 0.12);
+  --accent-selection: rgba(109, 133, 118, 0.28);
+  --accent-on-strong: #F8F5EE;
+
+  --border-hairline: rgba(37, 42, 38, 0.12);
+  --border-subtle: rgba(37, 42, 38, 0.23);
+  --border-strong: rgba(37, 42, 38, 0.54);
+  --border-focus: #3F5949;
+
+  --shadow-sheet: 0 1px 0 rgba(37, 42, 38, 0.16), 4px 4px 0 #E3DDD0, 5px 5px 0 rgba(37, 42, 38, 0.12), 8px 8px 0 #CFC8B8;
+  --shadow-press: 2px 2px 0 rgba(37, 42, 38, 0.15);
+  --shadow-float: 4px 4px 0 rgba(37, 42, 38, 0.18);
+  --shadow-modal: 8px 8px 0 rgba(37, 42, 38, 0.26);
+
+  --rule-line: rgba(63, 89, 73, 0.20);
+  --margin-line: rgba(63, 89, 73, 0.34);
+
+  --hl-slate: rgba(109, 133, 118, 0.28);
+  --hl-oat: rgba(190, 180, 158, 0.40);
+  --hl-amber: rgba(206, 174, 120, 0.32);
+  --hl-sage: rgba(109, 133, 118, 0.34);
+
+  --plate-filter: sepia(0.08) hue-rotate(42deg) saturate(0.75);
+  --plate-blend: multiply;
+  --plate-opacity: 0.92;
+}
+
+/* ==========================================================================
+   THEME 6: BLUSH VEIL & COCOA
+   Cocoa Noir #2D2322 on Veil Cotton #F6F2F1 = 13.74:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="blush-veil"] {
+  --bg-desk: #D4CAC8;
+  --bg-chrome: #E4DCDA;
+  --bg-panel: #ECE5E3;
+  --bg-sheet: #F6F2F1;
+  --bg-elevated: #FAF7F6;
+  --bg-hover: rgba(45, 35, 34, 0.06);
+  --bg-active: rgba(158, 123, 129, 0.18);
+  --bg-input: #FAF7F6;
+
+  --ink-primary: #2D2322;
+  --ink-secondary: #5D4C4E;
+  --ink-muted: #726062;
+  --ink-placeholder: rgba(93, 76, 78, 0.45);
+
+  --accent: #9E7B81;
+  --accent-strong: #735057;
+  --accent-soft: rgba(158, 123, 129, 0.15);
+  --accent-selection: rgba(158, 123, 129, 0.30);
+  --accent-on-strong: #FAF7F6;
+
+  --border-hairline: rgba(45, 35, 34, 0.13);
+  --border-subtle: rgba(45, 35, 34, 0.24);
+  --border-strong: rgba(45, 35, 34, 0.55);
+  --border-focus: #735057;
+
+  --shadow-sheet: 0 1px 0 rgba(45, 35, 34, 0.16), 4px 4px 0 #E1D8D6, 5px 5px 0 rgba(45, 35, 34, 0.12), 8px 8px 0 #CBC0BE;
+  --shadow-press: 2px 2px 0 rgba(45, 35, 34, 0.15);
+  --shadow-float: 4px 4px 0 rgba(45, 35, 34, 0.18);
+  --shadow-modal: 8px 8px 0 rgba(45, 35, 34, 0.26);
+
+  --rule-line: rgba(158, 123, 129, 0.24);
+  --margin-line: rgba(158, 123, 129, 0.38);
+
+  --hl-slate: rgba(158, 123, 129, 0.28);
+  --hl-oat: rgba(189, 179, 177, 0.44);
+  --hl-amber: rgba(206, 168, 124, 0.30);
+  --hl-sage: rgba(142, 164, 148, 0.28);
+
+  --plate-filter: sepia(0.14) hue-rotate(308deg) saturate(0.85);
+  --plate-blend: multiply;
+  --plate-opacity: 0.92;
+}
+
+/* ==========================================================================
+   THEME 7: OXFORD ARCHIVAL FOLIO
+   Iron Gall #2B241E on Aged Parchment #EDE3CF = 12.00:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="oxford-folio"] {
+  --bg-desk: #CEC1A8;
+  --bg-chrome: #DDD1BA;
+  --bg-panel: #E5DAC4;
+  --bg-sheet: #EDE3CF;
+  --bg-elevated: #F4ECDC;
+  --bg-hover: rgba(43, 36, 30, 0.065);
+  --bg-active: rgba(124, 50, 56, 0.14);
+  --bg-input: #F4ECDC;
+
+  --ink-primary: #2B241E;
+  --ink-secondary: #52453A;
+  --ink-muted: #6C5E50;
+  --ink-placeholder: rgba(82, 69, 58, 0.46);
+
+  --accent: #9A4D53;
+  --accent-strong: #7C3238;
+  --accent-soft: rgba(124, 50, 56, 0.12);
+  --accent-selection: rgba(124, 50, 56, 0.22);
+  --accent-on-strong: #F4ECDC;
+
+  --border-hairline: rgba(43, 36, 30, 0.15);
+  --border-subtle: rgba(43, 36, 30, 0.26);
+  --border-strong: rgba(43, 36, 30, 0.58);
+  --border-focus: #7C3238;
+
+  --shadow-sheet: 0 1px 0 rgba(43, 36, 30, 0.18), 4px 4px 0 #DFD2BA, 5px 5px 0 rgba(43, 36, 30, 0.14), 8px 8px 0 #C7B89B;
+  --shadow-press: 2px 2px 0 rgba(43, 36, 30, 0.18);
+  --shadow-float: 4px 4px 0 rgba(43, 36, 30, 0.22);
+  --shadow-modal: 8px 8px 0 rgba(43, 36, 30, 0.30);
+
+  --rule-line: rgba(124, 50, 56, 0.18);
+  --margin-line: rgba(124, 50, 56, 0.32);
+
+  --hl-slate: rgba(124, 50, 56, 0.20);
+  --hl-oat: rgba(196, 178, 144, 0.45);
+  --hl-amber: rgba(206, 166, 102, 0.34);
+  --hl-sage: rgba(132, 152, 128, 0.30);
+
+  --plate-filter: sepia(0.28) contrast(1.04);
+  --plate-blend: multiply;
+  --plate-opacity: 0.92;
+}
+
+/* ==========================================================================
+   THEME 8: MIDNIGHT SCRIPTORIUM
+   Soft Linen #E6E4DF on Warm Graphite #232528 = 12.09:1 (WCAG AAA)
+   ========================================================================== */
+[data-theme="midnight-scriptorium"] {
+  --bg-desk: #191B1E;
+  --bg-chrome: #1F2125;
+  --bg-panel: #272A2E;
+  --bg-sheet: #232528;
+  --bg-elevated: #2E3136;
+  --bg-hover: rgba(230, 228, 223, 0.07);
+  --bg-active: rgba(210, 174, 118, 0.18);
+  --bg-input: #1C1E21;
+
+  --ink-primary: #E6E4DF;
+  --ink-secondary: #C5C2BA;
+  --ink-muted: #98958D;
+  --ink-placeholder: rgba(197, 194, 186, 0.42);
+
+  --accent: #B59561;
+  --accent-strong: #D2AE76;
+  --accent-soft: rgba(210, 174, 118, 0.16);
+  --accent-selection: rgba(210, 174, 118, 0.30);
+  --accent-on-strong: #191B1E;
+
+  --border-hairline: rgba(230, 228, 223, 0.11);
+  --border-subtle: rgba(230, 228, 223, 0.22);
+  --border-strong: rgba(230, 228, 223, 0.44);
+  --border-focus: #D2AE76;
+
+  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.45), 4px 4px 0 #2B2E33, 5px 5px 0 rgba(230, 228, 223, 0.08), 8px 8px 0 #141618;
+  --shadow-press: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  --shadow-float: 4px 4px 0 rgba(0, 0, 0, 0.52);
+  --shadow-modal: 8px 8px 0 rgba(0, 0, 0, 0.65);
+
+  --rule-line: rgba(230, 228, 223, 0.07);
+  --margin-line: rgba(210, 174, 118, 0.24);
+
+  --hl-slate: rgba(210, 174, 118, 0.26);
+  --hl-oat: rgba(179, 166, 150, 0.22);
+  --hl-amber: rgba(210, 174, 118, 0.30);
+  --hl-sage: rgba(132, 162, 142, 0.24);
+
+  --plate-filter: invert(0.88) sepia(0.14) saturate(0.65) contrast(1.06);
+  --plate-blend: screen;
+  --plate-opacity: 0.74;
+}
+
 /* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;

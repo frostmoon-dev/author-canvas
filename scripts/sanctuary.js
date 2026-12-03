@@ -9,6 +9,7 @@
 
 import { store, uid, countWords, stripHtml } from './state.js';
 import { soundscape } from './audio.js';
+import { getEditionByTheme } from './editions.js';
 
 const PROMPTS = {
   coloratura: [
@@ -366,18 +367,31 @@ export class SanctuaryController {
     if (fGoalFill) fGoalFill.style.width = `${pct}%`;
     if (fGoalText) fGoalText.textContent = `${pct}% of ${goal}`;
 
-    // Harmony & Readability pane metrics
-    const spec = THEME_SPECS[store.state.theme] || THEME_SPECS['raw-cream'];
+    // Harmony & Readability pane metrics (dynamically synced with all 8 Editions)
+    const spec = getEditionByTheme(store.state.theme);
     const setEl = (id, text) => {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
-    setEl('harmony-contrast-ratio', spec.ratio);
+    setEl('harmony-contrast-ratio', spec.contrast);
     setEl('harmony-contrast-grade', `${spec.name} · ${spec.grade}`);
     setEl('harmony-theme-note', spec.note);
     setEl('telemetry-measure', `${store.state.typography.measure}ch`);
     setEl('telemetry-leading', `${store.state.typography.lineHeight}`);
     setEl('telemetry-chars', chChars.toLocaleString());
     setEl('telemetry-manuscript-words', totalWords.toLocaleString());
+
+    const swatchWrap = document.getElementById('harmony-swatches-grid');
+    if (swatchWrap && spec.swatches) {
+      swatchWrap.innerHTML = spec.swatches
+        .map(
+          (sw) => `
+          <div class="harmony-swatch">
+            <div class="harmony-swatch-fill" style="background:${sw.hex};"></div>
+            <div class="harmony-swatch-meta"><strong>${sw.name}</strong><span>${sw.hex}</span></div>
+          </div>`
+        )
+        .join('');
+    }
   }
 }
