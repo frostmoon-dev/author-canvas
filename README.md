@@ -44,8 +44,9 @@ Built directly from the 4-quadrant organic paper palette:
   - **Water Ripple Pause**: Guided 4–4–6 concentric ink-on-water SVG breathing pause.
   - **Room Soundscapes**: Web Audio synthesized *Celesta Harmonics*, *Nocturne Tide*, *Rain on Glass*, and *Analog Room Tone*.
   - **Margin Scratchpad & Darlings Vault**: Safe shelter for stray phrasing and cut sentences.
-- **Gemini API Literary Co-Writer (`Field Notebook → Gemini`, Bubble Bar & `/ai`)**
-  - Bring your own Google AI Studio Gemini API key (stored strictly in local browser storage, with auto-discovery of active models via `Load Models`).
+- **Universal Multi-Provider Literary Co-Writer (`Field Notebook → AI`, Bubble Bar & `/ai`)**
+  - Supports **DeepSeek (default — V3 / R1)**, **OpenRouter (free DeepSeek, Llama & Gemma tiers)**, **Groq (free tier, no card)**, **ChatGPT (OpenAI)**, **Claude (Anthropic)**, **Gemini (Google)**, **Ollama / Local (100% free, no key)**, and any **Custom OpenAI-compatible** endpoint.
+  - All API keys stay strictly in local browser storage, with one-click model discovery (`Load Models`) and custom model ID input.
   - Highlight any snippet on the page (or pull recent scene text + Story Canvas character/motif cards) and choose **Continue**, **Unblock**, **Deepen**, **Dialogue**, **Polish**, or **Custom** directions across Short / Medium / Long lengths.
   - Review drafts in an archival Proof Slip and **Insert at Cursor**, **Replace Snippet** (with `Ctrl+Z` undo), or shelter in the **Darlings Vault**.
 - **8 Curated Palette & Font Editions**

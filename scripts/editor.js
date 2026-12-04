@@ -16,7 +16,7 @@
 import { store, countWords, stripHtml } from './state.js';
 
 export const SLASH_COMMANDS = [
-  { id: 'ai', icon: '✦', title: 'Write with Gemini AI', desc: 'Continue or unblock from your writing snippets', keywords: 'ai gemini write continue unblock muse' },
+  { id: 'ai', icon: '✦', title: 'Write with AI', desc: 'DeepSeek, Claude, ChatGPT, OpenRouter, Ollama…', keywords: 'ai deepseek claude chatgpt gpt openrouter groq ollama gemini write continue unblock muse' },
   { id: 'h1', icon: 'H1', title: 'Chapter Heading', desc: 'Large display section heading', keywords: 'heading title h1 chapter' },
   { id: 'h2', icon: 'H2', title: 'Section Heading', desc: 'Medium sub-chapter heading', keywords: 'heading h2 section' },
   { id: 'h3', icon: 'H3', title: 'Scene Heading', desc: 'Quiet scene transition header', keywords: 'heading h3 scene' },
@@ -38,11 +38,11 @@ export const SLASH_COMMANDS = [
 ];
 
 export class RichEditorController {
-  constructor({ onNotify, onStatsChange, onSaveDarling, onAskGemini }) {
+  constructor({ onNotify, onStatsChange, onSaveDarling, onAskAi }) {
     this.onNotify = onNotify;
     this.onStatsChange = onStatsChange;
     this.onSaveDarling = onSaveDarling;
-    this.onAskGemini = onAskGemini;
+    this.onAskAi = onAskAi;
 
     this.surface = document.getElementById('editor-surface');
     this.viewport = document.getElementById('editor-scroll-viewport');
@@ -401,8 +401,8 @@ export class RichEditorController {
         }
         return;
       }
-      case 'askGemini':
-        if (this.onAskGemini) this.onAskGemini(true);
+      case 'askAi':
+        if (this.onAskAi) this.onAskAi(true);
         return;
       default:
         break;
@@ -806,7 +806,7 @@ export class RichEditorController {
 
     switch (id) {
       case 'ai':
-        if (this.onAskGemini) this.onAskGemini(false);
+        if (this.onAskAi) this.onAskAi(false);
         break;
       case 'h1':
       case 'h2':
