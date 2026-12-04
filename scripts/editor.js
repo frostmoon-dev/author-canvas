@@ -16,6 +16,7 @@
 import { store, countWords, stripHtml } from './state.js';
 
 export const SLASH_COMMANDS = [
+  { id: 'ai', icon: '✦', title: 'Write with Gemini AI', desc: 'Continue or unblock from your writing snippets', keywords: 'ai gemini write continue unblock muse' },
   { id: 'h1', icon: 'H1', title: 'Chapter Heading', desc: 'Large display section heading', keywords: 'heading title h1 chapter' },
   { id: 'h2', icon: 'H2', title: 'Section Heading', desc: 'Medium sub-chapter heading', keywords: 'heading h2 section' },
   { id: 'h3', icon: 'H3', title: 'Scene Heading', desc: 'Quiet scene transition header', keywords: 'heading h3 scene' },
@@ -37,10 +38,11 @@ export const SLASH_COMMANDS = [
 ];
 
 export class RichEditorController {
-  constructor({ onNotify, onStatsChange, onSaveDarling }) {
+  constructor({ onNotify, onStatsChange, onSaveDarling, onAskGemini }) {
     this.onNotify = onNotify;
     this.onStatsChange = onStatsChange;
     this.onSaveDarling = onSaveDarling;
+    this.onAskGemini = onAskGemini;
 
     this.surface = document.getElementById('editor-surface');
     this.viewport = document.getElementById('editor-scroll-viewport');
@@ -399,6 +401,9 @@ export class RichEditorController {
         }
         return;
       }
+      case 'askGemini':
+        if (this.onAskGemini) this.onAskGemini(true);
+        return;
       default:
         break;
     }
@@ -621,8 +626,31 @@ export class RichEditorController {
   }
 
   insertHtmlBlock(html) {
+    this.pushUndoState();
     this.restoreSelection();
     document.execCommand('insertHTML', false, html);
+    this.lastActionWasCommand = true;
+    this.syncChapterContent();
+  }
+
+  insertAfterSelection(html) {
+    this.pushUndoState();
+    this.restoreSelection();
+    const block = this.getActiveTopBlock();
+    if (block && block.parentElement === this.surface) {
+      block.insertAdjacentHTML('afterend', html);
+    } else {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed) {
+        const r = sel.getRangeAt(0).cloneRange();
+        r.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(r);
+        this.savedRange = r.cloneRange();
+      }
+      document.execCommand('insertHTML', false, html);
+    }
+    this.lastActionWasCommand = true;
     this.syncChapterContent();
   }
 
@@ -777,6 +805,9 @@ export class RichEditorController {
     this.closeSlashMenu();
 
     switch (id) {
+      case 'ai':
+        if (this.onAskGemini) this.onAskGemini(false);
+        break;
       case 'h1':
       case 'h2':
       case 'h3':

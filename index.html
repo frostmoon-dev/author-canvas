@@ -409,6 +409,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
             <span>Paper</span>
           </button>
+          <button type="button" class="sanctuary-tab" data-sanctuary-tab="gemini" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>
+            <span>Gemini</span>
+          </button>
         </div>
 
         <div class="sanctuary-content">
@@ -625,6 +629,92 @@
               </div>
             </section>
           </div>
+
+          <!-- TAB 5: GEMINI LITERARY CO-WRITER -->
+          <div id="sanctuary-pane-gemini" class="sanctuary-pane">
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Gemini Connection</h2>
+                <span id="gemini-key-status" class="section-numeral">No key set</span>
+              </div>
+              <p class="atelier-card-sub">
+                Connect your own <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent-strong);">Google AI Studio API key</a>. Stored only in this browser.
+              </p>
+              <div class="gemini-key-row">
+                <input type="password" id="gemini-api-key" class="gemini-input" placeholder="AIza…" autocomplete="off" aria-label="Gemini API Key">
+                <button type="button" id="gemini-toggle-key-vis" class="soft-btn" style="padding:5px 8px;">Show</button>
+                <button type="button" id="gemini-save-key-btn" class="soft-btn primary" style="padding:5px 9px;">Save</button>
+              </div>
+              <div class="gemini-key-row" style="margin-bottom:0;">
+                <select id="gemini-model-select" class="gemini-input" aria-label="Gemini model"></select>
+                <button type="button" id="gemini-refresh-models-btn" class="soft-btn" style="padding:5px 8px;white-space:nowrap;" title="Fetch active Gemini models for your key">Load Models</button>
+              </div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Writer’s Snippet</h2>
+                <span id="gemini-snippet-meta" class="section-numeral">Context</span>
+              </div>
+              <p class="atelier-card-sub">Highlight lines on your page and click <strong>Gemini</strong>, or paste any snippet here so Gemini matches your exact voice.</p>
+              <textarea id="gemini-snippet-input" class="gemini-snippet-box" placeholder="Paste or capture a snippet of your writing…"></textarea>
+              <div class="btn-row">
+                <button type="button" id="gemini-grab-selection-btn" class="soft-btn">Use Selection</button>
+                <button type="button" id="gemini-grab-recent-btn" class="soft-btn">Use Recent</button>
+                <button type="button" id="gemini-clear-snippet-btn" class="soft-btn">Clear</button>
+              </div>
+            </section>
+
+            <section class="notebook-section">
+              <div class="section-folio-head">
+                <h2 class="atelier-card-title">Draft with Gemini</h2>
+                <span class="section-numeral">№ 03</span>
+              </div>
+
+              <div class="chip-row">
+                <button type="button" class="filter-chip active" data-gemini-mode="continue">Continue</button>
+                <button type="button" class="filter-chip" data-gemini-mode="unblock">Unblock</button>
+                <button type="button" class="filter-chip" data-gemini-mode="deepen">Deepen</button>
+                <button type="button" class="filter-chip" data-gemini-mode="dialogue">Dialogue</button>
+                <button type="button" class="filter-chip" data-gemini-mode="polish">Polish</button>
+                <button type="button" class="filter-chip" data-gemini-mode="custom">Custom</button>
+              </div>
+
+              <div class="chip-row" style="margin-bottom:10px;">
+                <button type="button" class="filter-chip" data-gemini-len="short">Short</button>
+                <button type="button" class="filter-chip active" data-gemini-len="medium">Medium</button>
+                <button type="button" class="filter-chip" data-gemini-len="long">Long Scene</button>
+              </div>
+
+              <textarea id="gemini-instruction-input" class="gemini-snippet-box" style="min-height:68px;" placeholder="Optional direction for Gemini…"></textarea>
+
+              <div class="gemini-check-row">
+                <label><input type="checkbox" id="gemini-include-preceding" checked> Include preceding chapter context</label>
+                <label><input type="checkbox" id="gemini-include-bible" checked> Include Story Canvas cards (characters &amp; motifs)</label>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="gemini-generate-btn" class="soft-btn primary" style="width:100%;justify-content:center;padding:8px 12px;">Write with Gemini</button>
+              </div>
+
+              <!-- Editorial Proof Slip Output -->
+              <div id="gemini-output-wrap" class="gemini-proof-slip">
+                <div class="gemini-proof-head">
+                  <span>Gemini Proof Slip</span>
+                  <span id="gemini-output-status">Ready</span>
+                </div>
+                <div id="gemini-output-body" class="gemini-proof-body"></div>
+                <div class="btn-row">
+                  <button type="button" id="gemini-insert-btn" class="soft-btn primary">Insert at Cursor</button>
+                  <button type="button" id="gemini-replace-btn" class="soft-btn" style="display:none;">Replace Snippet</button>
+                  <button type="button" id="gemini-vault-btn" class="soft-btn">Vault</button>
+                  <button type="button" id="gemini-retry-btn" class="soft-btn">Retry</button>
+                  <button type="button" id="gemini-copy-btn" class="soft-btn">Copy</button>
+                  <button type="button" id="gemini-discard-btn" class="soft-btn">Clear</button>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </aside>
     </div>
@@ -665,6 +755,7 @@
     <button type="button" class="bubble-btn" data-cmd="link" title="Link">Link</button>
     <span class="bubble-sep"></span>
     <button type="button" class="bubble-btn" data-cmd="saveDarling" title="Save selected line to Darlings Vault">Vault</button>
+    <button type="button" class="bubble-btn" data-cmd="askGemini" title="Send highlighted snippet to Gemini Co-Writer">Gemini</button>
   </div>
 
   <div id="slash-menu" class="slash-menu" role="menu" aria-label="Insert block menu"></div>

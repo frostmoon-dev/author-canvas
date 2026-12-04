@@ -18,6 +18,7 @@ import {
 import { RichEditorController } from './editor.js';
 import { StoryCanvasController } from './canvas.js';
 import { SanctuaryController } from './sanctuary.js';
+import { GeminiCoWriter } from './gemini.js';
 import {
   exportAsHtml,
   exportAsMarkdown,
@@ -30,6 +31,7 @@ import {
 let editorCtrl;
 let canvasCtrl;
 let sanctuaryCtrl;
+let geminiCtrl;
 
 // Font Studio local state
 let fontTarget = 'body'; // 'body' | 'heading'
@@ -494,13 +496,48 @@ function boot() {
     }
   });
 
+  const openGeminiTab = (fromSelection = false) => {
+    store.state.sanctuaryOpen = true;
+    if (isCompactViewport()) {
+      store.state.binderOpen = false;
+    }
+    store.state.activeSanctuaryTab = 'gemini';
+    applyLayoutDrawers();
+    document.querySelectorAll('.sanctuary-tab').forEach((t) => {
+      t.classList.toggle('active', t.dataset.sanctuaryTab === 'gemini');
+    });
+    document.querySelectorAll('.sanctuary-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'sanctuary-pane-gemini');
+    });
+    if (geminiCtrl) {
+      if (fromSelection) geminiCtrl.captureFromEditor(true);
+      else geminiCtrl.captureRecentParagraphs();
+    }
+    const dirInput = document.getElementById('gemini-instruction-input');
+    if (dirInput) dirInput.focus();
+  };
+
+  geminiCtrl = new GeminiCoWriter({
+    onNotify: showToast,
+    onInsertHtml: (html) => {
+      switchView('editor');
+      editorCtrl.insertAfterSelection(html);
+    },
+    onReplaceSelection: (html) => {
+      switchView('editor');
+      editorCtrl.insertHtmlBlock(html);
+    },
+    onSaveDarling: (text) => sanctuaryCtrl.addDarling(text)
+  });
+
   editorCtrl = new RichEditorController({
     onNotify: showToast,
     onStatsChange: () => {
       sanctuaryCtrl.updateTelemetry();
       renderBinder();
     },
-    onSaveDarling: (text) => sanctuaryCtrl.addDarling(text)
+    onSaveDarling: (text) => sanctuaryCtrl.addDarling(text),
+    onAskGemini: (fromSelection) => openGeminiTab(fromSelection)
   });
 
   canvasCtrl = new StoryCanvasController({

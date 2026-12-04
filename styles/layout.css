@@ -733,14 +733,14 @@
 /* Archival Filing Folder Index Tabs */
 .sanctuary-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-chrome);
 }
 
 .sanctuary-tab {
-  padding: 9px 4px;
-  font-size: 11.5px;
+  padding: 9px 2px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-muted);
   border-right: 1px solid var(--border-hairline);
@@ -1139,6 +1139,98 @@
   height: 20px;
   border: 1px solid rgba(0, 0, 0, 0.18);
   display: inline-block;
+}
+
+/* Gemini Co-Writer Editorial Slip Styles */
+.gemini-key-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gemini-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  font-size: 12px;
+}
+
+.gemini-snippet-box {
+  width: 100%;
+  min-height: 82px;
+  padding: 9px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  margin-bottom: 8px;
+}
+
+.gemini-check-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.gemini-check-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.gemini-check-row input[type="checkbox"] {
+  accent-color: var(--accent-strong);
+  width: 13px;
+  height: 13px;
+}
+
+.gemini-proof-slip {
+  display: none;
+  margin-top: 14px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-press);
+  padding: 12px 13px;
+}
+
+.gemini-proof-slip.visible {
+  display: block;
+}
+
+.gemini-proof-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent-strong);
+  padding-bottom: 7px;
+  margin-bottom: 9px;
+  border-bottom: 1px double var(--border-subtle);
+}
+
+.gemini-proof-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-bottom: 11px;
 }
 
 /* Paper Finish & Color Harmony Swatches */
